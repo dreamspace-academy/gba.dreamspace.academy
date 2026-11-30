@@ -9,9 +9,16 @@
 .curtains { position: fixed; inset: 0; z-index: 50; cursor: pointer; overflow: hidden; }
 
 /* Drapes: each side is a row of velvet folds that bunch up as the curtain is drawn */
-.drape { position: absolute; top: 0; bottom: 0; width: 50.5%; pointer-events: none; }
+.drape {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; pointer-events: none;
+  transition: transform 3.1s cubic-bezier(.6, .02, .2, 1) .15s;
+}
 .drape-left { left: 0; }
 .drape-right { right: 0; transform: scaleX(-1); }   /* mirror: fold 0 is always the outer one */
+/* While the folds gather, the whole drape travels out past its edge of the screen,
+   so the gathered velvet leaves the stage instead of covering the page. */
+.is-opening .drape-left { transform: translateX(-30%); }
+.is-opening .drape-right { transform: scaleX(-1) translateX(-30%); }
 
 .fold {
   --w: calc(100% / var(--n));
@@ -68,7 +75,7 @@
      shorter side so ultrawide and portrait screens both get a full valance */
   position: absolute; left: 0; top: 0; width: 100%; z-index: 2; overflow: visible;
   height: clamp(110px, min(18.75vw, 30vh), 360px);
-  transition: transform 1.8s cubic-bezier(.65,0,.25,1) 2.4s;
+  transition: transform 1.4s cubic-bezier(.65,0,.25,1) 1.7s;
 }
 .is-opening .valance { transform: translateY(-105%); }
 
@@ -141,6 +148,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fold, .valance, .invite, .stage-page, .spotlight, .beams { transition-duration: .4s !important; transition-delay: 0s !important; }
+  .drape, .fold, .valance, .invite, .stage-page, .spotlight, .beams { transition-duration: .4s !important; transition-delay: 0s !important; }
   .piece, .fold-cloth, .beams { animation: none !important; }
 }
