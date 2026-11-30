@@ -23,10 +23,13 @@
 
   --roof: #9a4a33;
   /* Height of the paper lagoon band: the drawing is 1600 by 440, so 27.5vw shows it whole */
-  --band: clamp(210px, 27.5vw, 480px);
+  /* Height of the paper lagoon band. The drawing is a wide panorama cropped at the
+     sides (xMidYMax slice), so the band follows the screen height, not the width. */
+  /* never shorter than width / 6.36 (the drawing's ratio), or the top gets sliced off */
+  --band: max(15.8vw, clamp(13.125rem, min(27.5vw, 42vh), 40rem));
   --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius: 18px;
-  --wrap: 1180px;
+  --radius: 1.125rem;
+  --wrap: 73.75rem;
 }
 
 * { box-sizing: border-box; }
@@ -54,16 +57,16 @@ body {
 .topbar-inner {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 14px clamp(20px, 4vw, 40px);
+  padding: 0.875rem clamp(1.25rem, 4vw, 2.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 1rem 2rem;
   flex-wrap: wrap;
 }
 
 .logo {
-  height: clamp(34px, 4.4vw, 50px);
+  height: clamp(2.125rem, 4.4vw, 3.125rem);
   width: auto;
 }
 
@@ -75,7 +78,7 @@ body {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(900px 420px at 50% 78%, rgb(134 203 151 / 0.22), transparent 70%),
+    radial-gradient(56.25rem 26.25rem at 50% 78%, rgb(134 203 151 / 0.22), transparent 70%),
     linear-gradient(180deg, #102619 0%, #15301c 45%, #1f4729 100%);
 }
 
@@ -84,11 +87,11 @@ body {
   max-width: var(--wrap);
   width: 100%;
   margin: 0 auto;
-  padding: clamp(28px, 4.5vw, 64px) clamp(20px, 4vw, 40px) calc(var(--band) + 8px);
+  padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) calc(var(--band) + 0.5rem);
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.9fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   flex: 1;
 }
@@ -96,11 +99,11 @@ body {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 7px 14px 7px 10px;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.4375rem 0.875rem 0.4375rem 0.625rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: var(--glass);
   color: var(--butter);
   font-size: 0.85rem;
@@ -108,7 +111,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-.eyebrow .meta-icon { width: 16px; height: 16px; }
+.eyebrow .meta-icon { width: 1rem; height: 1rem; }
 
 .title {
   margin: 0;
@@ -123,7 +126,7 @@ body {
 }
 
 .tagline {
-  margin: 22px 0 0;
+  margin: 1.375rem 0 0;
   font-size: clamp(1.05rem, 1.7vw, 1.3rem);
   font-weight: 500;
   color: var(--cream);
@@ -132,7 +135,7 @@ body {
 }
 
 .lead {
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text-soft);
@@ -140,19 +143,19 @@ body {
 }
 
 .actions {
-  margin-top: 36px;
+  margin-top: 2.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
+  gap: 0.875rem 1.375rem;
 }
 
 .btn-apply {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 17px 30px;
-  border-radius: 999px;
+  gap: 0.625rem;
+  padding: 1.0625rem 1.875rem;
+  border-radius: 62.4375rem;
   background: var(--butter);
   color: var(--forest);
   font-weight: 600;
@@ -163,7 +166,7 @@ body {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.btn-apply .meta-icon { width: 20px; height: 20px; transition: transform 0.2s ease; }
+.btn-apply .meta-icon { width: 1.25rem; height: 1.25rem; transition: transform 0.2s ease; }
 .btn-apply:hover { background: var(--butter-light); transform: translateY(-2px); }
 .btn-apply:hover .meta-icon { transform: translateX(3px); }
 .btn-apply:focus-visible { outline: 2px solid var(--butter); outline-offset: 4px; }
@@ -175,8 +178,8 @@ body {
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(241 228 179 / 0.5), 0 12px 30px -10px rgb(241 228 179 / 0.4); }
-  50% { box-shadow: 0 0 0 12px rgb(241 228 179 / 0), 0 12px 40px -6px rgb(241 228 179 / 0.55); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(241 228 179 / 0.5), 0 0.75rem 1.875rem -10px rgb(241 228 179 / 0.4); }
+  50% { box-shadow: 0 0 0 0.75rem rgb(241 228 179 / 0), 0 0.75rem 2.5rem -6px rgb(241 228 179 / 0.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -200,9 +203,9 @@ body {
   background: linear-gradient(180deg, rgb(241 228 179 / 0.09), rgb(241 228 179 / 0.03));
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(24px, 3vw, 34px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  padding: clamp(1.5rem, 3vw, 2.125rem);
+  backdrop-filter: blur(0.75rem);
+  box-shadow: 0 1.875rem 3.75rem -30px rgb(0 0 0 / 0.6);
 }
 
 .card-label {
@@ -215,7 +218,7 @@ body {
 }
 
 .card-date {
-  margin: 6px 0 22px;
+  margin: 0.375rem 0 1.375rem;
   font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -224,15 +227,15 @@ body {
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 14px 4px 12px;
-  border-radius: 12px;
+  padding: 0.875rem 4px 0.75rem;
+  border-radius: 0.75rem;
   background: rgb(7 37 25 / 0.6);
   border: 1px solid var(--line);
 }
@@ -246,7 +249,7 @@ body {
 
 .unit-label {
   margin-top: 4px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -256,23 +259,23 @@ body {
 
 .meta {
   list-style: none;
-  margin: 26px 0 0;
-  padding: 22px 0 0;
+  margin: 1.625rem 0 0;
+  padding: 1.375rem 0 0;
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .meta li {
   display: flex;
-  gap: 14px;
+  gap: 0.875rem;
   align-items: flex-start;
 }
 
 .meta-icon {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   color: var(--olive);
 }
 
@@ -295,14 +298,16 @@ body {
   z-index: 2;
   background: #15301c;
   width: 100%;
-  padding: 20px max(clamp(20px, 4vw, 40px), calc((100% - var(--wrap)) / 2 + 40px)) 24px;
+  padding: 1.25rem max(clamp(1.25rem, 4vw, 2.5rem), calc((100% - var(--wrap)) / 2 + 2.5rem)) 1.5rem;
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--text-faint);
 }
 
-@media (max-width: 880px) {
-  .hero-inner { grid-template-columns: 1fr; align-content: center; }
+/* Phones and portrait tablets: one column, content from the top */
+@media (max-width: 880px), (max-width: 1100px) and (orientation: portrait) {
+  .hero-inner { grid-template-columns: 1fr; align-content: start; align-items: start; }
+  .card { max-width: 40rem; }
 }
 
 @media (max-width: 560px) {
@@ -327,12 +332,12 @@ body {
 .sun { fill: #a2d7af; }
 .bird path { fill: none; stroke: #69bf7e; stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.6s ease-in-out infinite alternate; }
 .bird { animation: fly linear infinite; }
-.b1 { animation-duration: 24s; animation-delay: -4s; }
-.b2 { animation-duration: 34s; animation-delay: -20s; }
+.b1 { animation-duration: 40s; animation-delay: -4s; }
+.b2 { animation-duration: 56s; animation-delay: -20s; }
 .b2 path { animation-duration: 0.8s; }
-.b3 { animation-duration: 19s; animation-delay: -11s; }
+.b3 { animation-duration: 32s; animation-delay: -11s; }
 .b3 path { animation-duration: 0.45s; }
-.b4 { animation-duration: 42s; animation-delay: -30s; }
+.b4 { animation-duration: 70s; animation-delay: -30s; }
 .b4 path { animation-duration: 0.9s; stroke-width: 2.4; }
 
 .landmarks { fill: #46a45e; }
@@ -361,11 +366,11 @@ body {
 .fish .pupil { fill: #15301c; }
 .fish .tail { transform-box: fill-box; transform-origin: 100% 50%; animation: tail 0.7s ease-in-out infinite alternate; }
 .fish { animation: swim linear infinite; }
-.f-1 { animation-duration: 22s; }
-.f-2 { animation-duration: 28s; animation-direction: reverse; animation-delay: -9s; }
+.f-1 { animation-duration: 38s; }
+.f-2 { animation-duration: 48s; animation-direction: reverse; animation-delay: -9s; }
 .f-2 .body { fill: #46a45e; }
 .f-2 .belly { fill: #69bf7e; }
-.leaper { transform: translate(1010px, 500px); }
+.leaper { transform: translate(1610px, 500px); }
 .f-leap { animation: leap 8s ease-in-out infinite; }
 .f-leap .body { fill: #a2d7af; }
 .f-leap .belly { fill: #e2f3e7; }
@@ -382,9 +387,9 @@ body {
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--wl)); } }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(5px) rotate(1.5deg); } }
 @keyframes frond { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes fly { from { transform: translateX(-60px); } to { transform: translateX(1660px); } }
+@keyframes fly { from { transform: translateX(-60px); } to { transform: translateX(2860px); } }
 @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
-@keyframes swim { from { transform: translateX(-80px); } to { transform: translateX(1680px); } }
+@keyframes swim { from { transform: translateX(-80px); } to { transform: translateX(2880px); } }
 @keyframes beacon { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes leap {
   0%, 60% { transform: translate(0, 30px) rotate(-60deg); opacity: 0; }
@@ -400,3 +405,12 @@ body {
 
 /* The card floats over the lagoon, so give it a solid enough body */
 .card { background: linear-gradient(180deg, rgb(21 48 28 / 0.82), rgb(21 48 28 / 0.68)); }
+
+/* Large monitors: scale the whole interface with the screen so the content
+   is not a small island in the middle of a 2K or 4K display. */
+@media (min-width: 1600px) {
+  html { font-size: max(16px, min(1.12vw, 2vh, 26px)); }
+  :root { --wrap: 74rem; }
+  .logo { height: 3.1rem; }
+  .topbar-inner { padding-block: 0.9rem; }
+}

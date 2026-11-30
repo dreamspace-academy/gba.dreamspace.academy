@@ -19,7 +19,10 @@ function smooth(points: Pt[]): string {
   return d
 }
 
-const W = 1600
+// A wide panorama: phones crop the sides, wide monitors see more of the lagoon.
+const W = 2800
+// The original 1600-wide composition sits in the middle.
+const X = 600
 const H = 600
 // The sky above this line is left to the page background.
 const TOP = 160
@@ -214,6 +217,11 @@ function Leaves({ x, y, rot, s, tone }: { x: number; y: number; rot: number; s: 
   )
 }
 
+const SIDE_TREES: [number, number, number][] = [
+  [-560, 52, 46], [-480, 66, 56], [-400, 40, 36], [-330, 58, 50], [-250, 44, 40], [-170, 62, 54], [-90, 38, 34],
+  [1690, 48, 42], [1770, 66, 56], [1850, 40, 36], [1930, 58, 50], [2010, 44, 40], [2090, 62, 52], [2170, 42, 38],
+]
+
 export function Landscape() {
   return (
     <svg className="landscape" viewBox={`0 ${TOP} ${W} ${H - TOP}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -229,7 +237,7 @@ export function Landscape() {
         </filter>
       </defs>
 
-      <circle className="sun" cx={800} cy={348} r={78} filter="url(#cast-soft)" />
+      <circle className="sun" cx={X + 800} cy={348} r={78} filter="url(#cast-soft)" />
       {/* each bird flies at its own speed and height, flapping at its own rhythm */}
       <g className="bird b1"><path d="M0,236 q9,-8 18,0 q9,-8 18,0" /></g>
       <g className="bird b2"><path d="M0,218 q7,-6 14,0 q7,-6 14,0" /></g>
@@ -239,36 +247,45 @@ export function Landscape() {
       {/* far sheet: tree line, then the bridge and the two landmarks */}
       <g fill={TONE.far} filter="url(#cast)">
         <path d={sheet(392, 10, 0.4, 420)} />
-        {FAR_TREES.map(([x, h, r]) => <Tree key={x} x={x} base={396} h={h} r={r} />)}
+        <g transform={`translate(${X} 0)`}>
+          {[...FAR_TREES, ...SIDE_TREES].map(([x, h, r]) => <Tree key={x} x={x} base={396} h={h} r={r} />)}
+        </g>
       </g>
-      <g className="landmarks" filter="url(#cast-soft)">
+      <g className="landmarks" filter="url(#cast-soft)" transform={`translate(${X} 0)`}>
         <g transform="translate(480 400) scale(0.88) translate(-480 -400)"><Lighthouse x={480} base={400} /></g>
         <g transform="translate(1125 400) scale(0.64) translate(-1125 -400)"><ClockTower x={1125} base={400} /></g>
         <Bridge x0={540} x1={1060} deck={388} rise={26} spans={4} />
       </g>
 
       <g className="water w1" filter="url(#cast)"><path d={water(408, 7, 160)} /></g>
-      <Boat x={900} y={428} />
+      <Boat x={X + 900} y={428} />
       <g className="water w2" filter="url(#cast)"><path d={water(446, 9, 200)} /></g>
 
-
-      <g filter="url(#cast)">
+      <g filter="url(#cast)" transform={`translate(${X} 0)`}>
         <Leaves x={60} y={520} rot={-62} s={6} tone={TONE.leafMid} />
         <Leaves x={1540} y={520} rot={-118} s={6} tone={TONE.leafMid} />
+        <Leaves x={-420} y={522} rot={-70} s={6} tone={TONE.leafMid} />
+        <Leaves x={2010} y={522} rot={-112} s={6} tone={TONE.leafMid} />
       </g>
       <g className="water w3" filter="url(#cast)"><path d={water(488, 10, 240)} /></g>
       <Fish cls="f-1" y={515} s={1.3} />
       <Fish cls="f-2" y={538} s={1.05} flip />
       <g className="leaper"><Fish cls="f-leap" y={0} s={1.1} /></g>
 
-      <g fill={TONE.front} filter="url(#cast)">
+      <g fill={TONE.front} filter="url(#cast)" transform={`translate(${X} 0)`}>
         <Palm x={150} base={610} top={300} lean={22} s={10} />
         <Palm x={1470} base={610} top={312} lean={-20} s={9.5} />
         <Palm x={1370} base={610} top={378} lean={-8} s={7} />
+        <Palm x={-300} base={610} top={318} lean={16} s={9} />
+        <Palm x={-180} base={610} top={385} lean={6} s={6.5} />
+        <Palm x={1980} base={610} top={305} lean={-18} s={9.5} />
+        <Palm x={2120} base={610} top={372} lean={-6} s={7} />
       </g>
-      <g filter="url(#cast)">
+      <g filter="url(#cast)" transform={`translate(${X} 0)`}>
         <Leaves x={250} y={575} rot={-80} s={7} tone={TONE.leafLight} />
         <Leaves x={1290} y={575} rot={-102} s={6.5} tone={TONE.leafLight} />
+        <Leaves x={-520} y={578} rot={-84} s={6.5} tone={TONE.leafLight} />
+        <Leaves x={2150} y={578} rot={-98} s={6.5} tone={TONE.leafLight} />
       </g>
       <g fill={TONE.base} filter="url(#cast)">
         <path d={sheet(548, 14, 2.2, 520)} />
