@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import dsaLogo from './assets/logos/dreamspace-academy.svg'
 import bmcLogo from './assets/logos/batticaloa-municipal-council.webp'
 import chamberLogo from './assets/logos/batticaloa-chamber-of-commerce.webp'
@@ -9,126 +9,164 @@ const CRITERIA_URL =
   'https://docs.google.com/document/d/1vBrQO-mAxsZyh0XMz5wswFkX4lWm9JlJYKY7hqpdBIA/edit?usp=sharing'
 
 // Applications close at the end of 31 December 2026, Sri Lanka time (UTC+5:30).
-const CLOSES_AT = new Date('2027-01-01T00:00:00+05:30')
+const CLOSES_AT = new Date('2027-01-01T00:00:00+05:30').getTime()
 
-function daysLeft(now: Date): number {
-  return Math.ceil((CLOSES_AT.getTime() - now.getTime()) / 86_400_000)
+function remaining(now: number) {
+  const ms = Math.max(0, CLOSES_AT - now)
+  return {
+    open: ms > 0,
+    days: Math.floor(ms / 86_400_000),
+    hours: Math.floor(ms / 3_600_000) % 24,
+    minutes: Math.floor(ms / 60_000) % 60,
+    seconds: Math.floor(ms / 1000) % 60,
+  }
 }
 
-function PinIcon() {
+function useCountdown() {
+  const [state, setState] = useState(() => remaining(Date.now()))
+  useEffect(() => {
+    const id = window.setInterval(() => setState(remaining(Date.now())), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+  return state
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+function Icon({ d }: { d: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
-      <path
-        fill="currentColor"
-        d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
-      />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="meta-icon">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="icon">
-      <path
-        fill="currentColor"
-        d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2Zm12 8H5v10h14V10ZM7 12h2v2H7v-2Zm4 0h2v2h-2v-2Zm4 0h2v2h-2v-2Zm-8 4h2v2H7v-2Zm4 0h2v2h-2v-2Z"
-      />
-    </svg>
-  )
+const ICONS = {
+  fee: 'M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.4 5 3.3-2.2 3-5 3-5-1.1-5-3',
+  lang: 'M4 5h9M8.5 3v2M6 5c.6 3.4 2.6 6 6 7.5M11 5c-.8 4-3.4 7-7 8.5M13 21l4-9 4 9M14.5 18h5',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4v3h-4z',
+  pin: 'M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Zm0-8.7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
 }
 
 export default function App() {
-  const [left] = useState(() => daysLeft(new Date()))
-  const open = left > 0
+  const t = useCountdown()
 
   return (
     <div className="page">
-      <main className="poster">
-        <header className="logos" aria-label="Organisers">
-          <img src={dsaLogo} alt="DreamSpace Academy" className="logo logo-dsa" />
+      <header className="topbar">
+        <div className="topbar-inner">
+          <img src={dsaLogo} alt="DreamSpace Academy" className="logo" />
           <img src={bmcLogo} alt="Batticaloa Municipal Council" className="logo" />
           <img
             src={chamberLogo}
             alt="Batticaloa District Chamber of Commerce, Industry and Agriculture"
             className="logo"
           />
-        </header>
+        </div>
+      </header>
 
-        <h1 className="title">
-          <span>Green Business</span>
-          <span>
-            Awards <span className="year">2027</span>
-          </span>
-        </h1>
+      <main className="hero">
+        <div className="hero-bg" aria-hidden="true">
+          <svg className="leaf leaf-a" viewBox="0 0 200 200">
+            <path d="M170 20C80 20 30 70 30 140c0 15 3 28 8 38C55 120 95 90 140 70 100 100 70 135 55 185c10 5 23 8 37 8 70 0 110-60 78-173Z" />
+          </svg>
+          <svg className="leaf leaf-b" viewBox="0 0 200 200">
+            <path d="M170 20C80 20 30 70 30 140c0 15 3 28 8 38C55 120 95 90 140 70 100 100 70 135 55 185c10 5 23 8 37 8 70 0 110-60 78-173Z" />
+          </svg>
+        </div>
 
-        <p className="tagline">
-          Celebrating Businesses. Inspiring Sustainability. Building a Greener Future!
-        </p>
-
-        <div className="banners">
-          <div className="banner">
-            <PinIcon />
-            <p>Calling All Businesses Within Batticaloa Municipal Council Limits!</p>
-          </div>
-          <div className="banner">
-            <CalendarIcon />
-            <p>
-              <span className="banner-label">Application deadline</span>
-              31 December 2026
+        <div className="hero-inner">
+          <section className="copy">
+            <p className="eyebrow">
+              <Icon d={ICONS.pin} />
+              Batticaloa Municipal Council limits
             </p>
-          </div>
-        </div>
 
-        <p className="invite">
-          We invite all eligible businesses to showcase their commitment to environmental
-          responsibility and sustainable business practices.
-        </p>
+            <h1 className="title">
+              Green Business
+              <br />
+              Awards <span className="year">2027</span>
+            </h1>
 
-        <div className="cta">
-          {open ? (
-            <>
-              <a className="apply" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Apply Now
-                <span className="apply-ta" lang="ta">இப்போதே விண்ணப்பியுங்கள்</span>
+            <p className="tagline">
+              Celebrating Businesses. Inspiring Sustainability. Building a Greener Future!
+            </p>
+
+            <p className="lead">
+              We invite all eligible businesses to showcase their commitment to environmental
+              responsibility and sustainable business practices. Your business deserves to be
+              recognised!
+            </p>
+
+            <div className="actions">
+              {t.open ? (
+                <a className="btn-apply" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                  Apply Now
+                  <Icon d={ICONS.arrow} />
+                </a>
+              ) : (
+                <span className="btn-apply is-closed">Applications closed</span>
+              )}
+              <a className="btn-ghost" href={CRITERIA_URL} target="_blank" rel="noopener noreferrer">
+                Rules and eligibility criteria
               </a>
-              <p className="countdown" aria-live="polite">
-                {left === 1 ? 'Last day to apply!' : `${left} days left to apply`}
-              </p>
-            </>
-          ) : (
-            <p className="closed">Applications for 2027 are now closed. Thank you!</p>
-          )}
-          <a className="criteria" href={CRITERIA_URL} target="_blank" rel="noopener noreferrer">
-            Read the rules and eligibility criteria
-          </a>
-        </div>
+            </div>
+          </section>
 
-        <ul className="facts">
-          <li>
-            No application fee
-            <span lang="ta">விண்ணப்பக் கட்டணம் இல்லை</span>
-          </li>
-          <li>
-            Apply in Tamil or English
-            <span lang="ta">தமிழ் அல்லது ஆங்கிலத்தில் விண்ணப்பிக்கலாம்</span>
-          </li>
-          <li>
-            Judging in January, awards in February 2027
-            <span lang="ta">மதிப்பீடு ஜனவரி, விருதுகள் பிப்ரவரி 2027</span>
-          </li>
-          <li>
-            Category winners receive LKR 25,000 to reinvest
-            <span lang="ta">பிரிவு வெற்றியாளர்களுக்கு ரூ. 25,000</span>
-          </li>
-        </ul>
+          <aside className="card" aria-label="Application deadline">
+            <p className="card-label">Application deadline</p>
+            <p className="card-date">31 December 2026</p>
+
+            {t.open ? (
+              <div className="countdown" role="timer" aria-live="off">
+                {[
+                  ['Days', t.days],
+                  ['Hours', t.hours],
+                  ['Mins', t.minutes],
+                  ['Secs', t.seconds],
+                ].map(([label, value]) => (
+                  <div className="unit" key={label}>
+                    <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
+                    <span className="unit-label">{label}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="card-closed">Applications are now closed. Thank you for your interest!</p>
+            )}
+
+            <ul className="meta">
+              <li>
+                <Icon d={ICONS.fee} />
+                <span>
+                  <strong>No application fee</strong>
+                  Open to every eligible business
+                </span>
+              </li>
+              <li>
+                <Icon d={ICONS.lang} />
+                <span>
+                  <strong>Tamil or English</strong>
+                  Respond in either language
+                </span>
+              </li>
+              <li>
+                <Icon d={ICONS.trophy} />
+                <span>
+                  <strong>Awards in February 2027</strong>
+                  Category winners receive LKR 25,000
+                </span>
+              </li>
+            </ul>
+          </aside>
+        </div>
 
         <footer className="credits">
-          <p>
-            Jointly initiated by DreamSpace Academy and the Batticaloa Municipal Council, in
-            collaboration with the Central Environmental Authority (CEA), the Industrial
-            Development Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce,
-            Industry and Agriculture.
-          </p>
+          Jointly initiated by DreamSpace Academy and the Batticaloa Municipal Council, in
+          collaboration with the Central Environmental Authority (CEA), the Industrial Development
+          Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
+          Agriculture.
         </footer>
       </main>
     </div>
