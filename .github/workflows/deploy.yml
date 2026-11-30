@@ -1,0 +1,80 @@
+name: Publish gba.dreamspace.academy
+
+# Builds the React site and serves it on GitHub Pages at
+# https://gba.dreamspace.academy, from THIS repository (it is public because the
+# dreamspace-academy org is on the free plan, where Pages needs a public repo).
+#
+# ── One-time setup, already done when this file landed ───────────────────────
+#   Settings -> Pages -> Build and deployment -> Source = "GitHub Actions"
+#   Settings -> Pages -> Custom domain = gba.dreamspace.academy
+#
+# ── DNS, the only manual step (Cloudflare, zone dreamspace.academy) ───────────
+#     CNAME   gba   dreamspace-academy.github.io.   (proxied)
+#
+# Same arrangement as dreamspace.academy (see makerspace-by-dsa's
+# deploy-dsa-site.yml): with the record PROXIED, TLS terminates at Cloudflare,
+# so do NOT tick "Enforce HTTPS" in Pages, and keep Cloudflare SSL mode = Full
+# (Flexible + Enforce HTTPS is a redirect loop). The x-github-request-id
+# response header confirms a request reached Pages through the proxy.
+#
+# public/CNAME ships in every build, so the custom domain cannot silently revert.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Pages has no SPA rewrite: a deep link such as /about would 404. Serving
+      # the app shell as 404.html lets the client-side router take over.
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      # A build that silently produced nothing would replace a working site.
+      - name: Sanity-check the build
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html is missing"; exit 1; }
+          test -f dist/CNAME      || { echo "::error::dist/CNAME is missing"; exit 1; }
+          ls dist/assets/*.js >/dev/null 2>&1 || { echo "::error::no JS bundle in dist/assets"; exit 1; }
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
