@@ -29,7 +29,8 @@ DNS and Cloudflare notes are in the header of `deploy.yml`.
 
 ## Design
 
-The design concept, colours and typography are supplied by the client. Keep
+Palette (`docs/palette.png`): Poster Green #064A06, Forest #0B362A, Butter
+#F1E4B3, Khaki #C4BD94, Olive #94AC64; type is Poppins. Keep
 every colour, font and spacing value as a CSS custom property in
 `src/index.css` (`:root`), and reference the variables, never raw literals in
 components, so a palette change is a one-file edit.
