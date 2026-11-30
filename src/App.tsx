@@ -147,8 +147,8 @@ export default function App() {
               <li>
                 <Icon d={ICONS.lang} />
                 <span>
-                  <strong>Tamil or English</strong>
-                  Respond in either language
+                  <strong>Apply in Tamil or English</strong>
+                  Fill in the application form in either language
                 </span>
               </li>
               <li>
