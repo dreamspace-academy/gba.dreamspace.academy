@@ -330,8 +330,7 @@ body {
 .cluster .cluster-stem { fill: none; stroke: currentColor; stroke-width: 0.45; stroke-linecap: round; }
 .cluster-sway { transform-origin: 0 0; animation: frond 5s ease-in-out infinite; }
 .c-alt .cluster-sway { animation-duration: 6.2s; animation-delay: -2s; }
-.c-frame { color: var(--mist); }
-.c-frame.c-alt { color: var(--mint); }
+.c-tucked { color: inherit; }
 .c-ground { color: var(--leaf); }
 .c-ground.c-alt { color: var(--olive); }
 

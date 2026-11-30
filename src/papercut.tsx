@@ -117,15 +117,31 @@ export function Sprig({ className, leaves = 5 }: { className?: string; leaves?: 
   )
 }
 
-// The portal is a hole cut through stacked sheets: each ring is a sheet whose edge
-// casts an inner shadow onto the deeper, darker sheet below it.
-const RINGS = [
-  { id: 'r1', r: 47, seed: 0.3, from: '#69bf7e', to: '#5bb972' },
-  { id: 'r2', r: 43, seed: 1.4, from: '#4db266', to: '#46a45e' },
-  { id: 'r3', r: 39, seed: 2.6, from: '#3f9254', to: '#39844b' },
-  { id: 'r4', r: 35, seed: 3.5, from: '#317241', to: '#2b6439' },
+// The portal is a hole cut through stacked sheets, built deepest first. Each sheet
+// is a disc with a hole; its drop shadow falls into the hole onto the sheet below,
+// and leaf clusters slide in between sheets so their stems tuck under the next one.
+const LEVELS = [
+  { hole: 29.5, seed: 4.4, color: '#2b6439' },
+  { hole: 33, seed: 3.5, color: '#3f9254' },
+  { hole: 36.5, seed: 2.6, color: '#4db266' },
+  { hole: 40, seed: 1.4, color: '#69bf7e' },
+  { hole: 43.3, seed: 0.3, color: '#86cb97' },
 ]
-const WINDOW = blob(31, 4.4)
+const DISC = 'M50,1 A49,49 0 1 1 49.99,1 Z'
+const DISC_INNER = 'M50,4.5 A45.5,45.5 0 1 1 49.99,4.5 Z'
+// The top sheet reaches past the clip, so its outer edge (and that edge's shadow) never shows.
+const DISC_TOP = 'M50,-6 A56,56 0 1 1 49.99,-6 Z'
+
+// Leaves that sit on the sheet below level `under`, pointing into the hole.
+const TUCKED: { under: number; angle: number; s: number; curl: number; tone: string }[] = [
+  { under: 1, angle: 150, s: 0.85, curl: -16, tone: '#a2d7af' },
+  { under: 1, angle: 25, s: 0.75, curl: 20, tone: '#a2d7af' },
+  { under: 2, angle: 95, s: 0.9, curl: 14, tone: '#cdead4' },
+  { under: 3, angle: 212, s: 1.05, curl: 18, tone: '#e2f3e7' },
+  { under: 3, angle: 236, s: 0.8, curl: -12, tone: '#cdead4' },
+  { under: 3, angle: 322, s: 1, curl: -20, tone: '#e2f3e7' },
+]
+const WINDOW = blob(29.5, 4.4)
 
 // A wavy strip of lagoon water, two wavelengths wider than the window so it can drift.
 function waterPath(top: number, amp: number, wl: number): string {
@@ -303,14 +319,6 @@ export function Scene() {
     <svg className="scene" viewBox="0 0 100 100" role="img" aria-label="Paper-cut Batticaloa: the Kallady bridge, the lighthouse, the clock tower and palmyra palms by the lagoon">
       <defs>
         <clipPath id="window"><path d={WINDOW} /></clipPath>
-        <filter id="window-hole" x="-30%" y="-30%" width="160%" height="160%">
-          <feFlood floodColor="#03170c" floodOpacity="0.7" result="c" />
-          <feComposite in="c" in2="SourceAlpha" operator="out" result="outside" />
-          <feGaussianBlur in="outside" stdDeviation="2.4" result="blur" />
-          <feOffset in="blur" dx="1" dy="2" result="shift" />
-          <feComposite in="shift" in2="SourceAlpha" operator="in" result="inner" />
-          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
-        </filter>
         <filter id="paper" x="-20%" y="-20%" width="140%" height="160%">
           <feDropShadow dx="0.3" dy="0.7" stdDeviation="0.6" floodColor="#072519" floodOpacity="0.35" />
         </filter>
@@ -319,7 +327,7 @@ export function Scene() {
           <stop offset="1" stopColor="#a2d7af" />
         </linearGradient>
       </defs>
-      <g filter="url(#window-hole)"><g clipPath="url(#window)">
+      <g clipPath="url(#window)">
         <rect width="100" height="100" fill="url(#sky)" />
         <g transform="translate(50 54) scale(0.8) translate(-50 -50)">
         <circle className="sun" cx={52} cy={50} r={10} />
@@ -370,15 +378,6 @@ export function Scene() {
         </g>
         </g>
       </g>
-      </g>
-      <g className="frame-leaves" filter="url(#paper)">
-        <LeafCluster x={13} y={36} rot={-62} s={1.05} cls="c-frame" />
-        <LeafCluster x={19} y={22} rot={-18} s={0.85} cls="c-frame c-alt" />
-        <LeafCluster x={88} y={30} rot={-128} s={1} cls="c-frame" />
-        <LeafCluster x={80} y={17} rot={-160} s={0.8} cls="c-frame c-alt" />
-        <LeafCluster x={18} y={80} rot={-35} s={0.9} cls="c-frame c-alt" />
-        <LeafCluster x={84} y={83} rot={-150} s={0.95} cls="c-frame" />
-      </g>
     </svg>
   )
 }
@@ -386,28 +385,37 @@ export function Scene() {
 export function Portal() {
   return (
     <div className="portal">
+      <Scene />
       <svg className="rings" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
-          <filter id="hole" x="-30%" y="-30%" width="160%" height="160%">
-            <feFlood floodColor="#03170c" floodOpacity="0.6" result="c" />
-            <feComposite in="c" in2="SourceAlpha" operator="out" result="outside" />
-            <feGaussianBlur in="outside" stdDeviation="1.8" result="blur" />
-            <feOffset in="blur" dx="0.8" dy="1.6" result="shift" />
-            <feComposite in="shift" in2="SourceAlpha" operator="in" result="inner" />
-            <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
+          <clipPath id="disc"><path d={DISC} /></clipPath>
+          <filter id="sheet" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0.7" dy="1.4" stdDeviation="1.7" floodColor="#03170c" floodOpacity="0.55" />
           </filter>
-          {RINGS.map((r) => (
-            <radialGradient key={r.id} id={r.id} cx="0.42" cy="0.38" r="0.7">
-              <stop offset="0.5" stopColor={r.from} />
-              <stop offset="1" stopColor={r.to} />
-            </radialGradient>
-          ))}
+          <filter id="leaf" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0.4" dy="0.9" stdDeviation="0.7" floodColor="#03170c" floodOpacity="0.45" />
+          </filter>
         </defs>
-        {RINGS.map((r) => (
-          <path key={r.id} d={blob(r.r, r.seed)} fill={`url(#${r.id})`} filter="url(#hole)" />
-        ))}
+        <g clipPath="url(#disc)">
+          {LEVELS.map((lv, i) => (
+            <g key={lv.hole}>
+              <path d={`${i === LEVELS.length - 1 ? DISC_TOP : DISC_INNER} ${blob(lv.hole, lv.seed)}`} fillRule="evenodd" fill={lv.color} filter="url(#sheet)" />
+              {TUCKED.filter((t) => t.under === i).map((t) => {
+                const a = (t.angle * Math.PI) / 180
+                // stem base sits just under the next sheet's cut edge
+                const r = LEVELS[i + 1].hole + 2.2
+                const x = 50 + Math.cos(a) * r
+                const y = 50 + Math.sin(a) * r
+                return (
+                  <g key={t.angle} filter="url(#leaf)" style={{ color: t.tone }}>
+                    <LeafCluster x={x} y={y} rot={t.angle + 180 + t.curl} s={t.s} cls="c-tucked" />
+                  </g>
+                )
+              })}
+            </g>
+          ))}
+        </g>
       </svg>
-      <Scene />
     </div>
   )
 }

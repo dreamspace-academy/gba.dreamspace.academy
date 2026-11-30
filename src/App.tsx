@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import dsaLogo from './assets/logos/dreamspace-academy.svg'
 import bmcLogo from './assets/logos/batticaloa-municipal-council.webp'
 import chamberLogo from './assets/logos/batticaloa-chamber-of-commerce.webp'
-import { PaperLayers, Portal, Sprig } from './papercut'
+import { PaperLayers, Portal } from './papercut'
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdDWGRM2FZ4IU4oDclbTAasUMIiraXJoNP2OPa2_IJhh8yy4Q/viewform'
@@ -69,9 +69,6 @@ export default function App() {
 
       <main className="hero">
         <PaperLayers />
-        <Sprig className="edge-sprig es-1" />
-        <Sprig className="edge-sprig es-2" leaves={4} />
-        <Sprig className="edge-sprig es-3" />
 
         <div className="hero-inner">
           <section className="copy">
