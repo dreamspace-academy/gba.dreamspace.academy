@@ -173,8 +173,8 @@ export default function App() {
       <footer className="credits">
         Jointly initiated by the Batticaloa Municipal Council and DreamSpace Academy, in
         collaboration with the Central Environmental Authority (CEA), the Industrial Development
-        Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
-        Agriculture. Supported by Australian Volunteers.
+        Board (IDB) in Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
+        Agriculture, with support from Australian Volunteers in Sri Lanka.
       </footer>
     </div>
   )
