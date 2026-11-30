@@ -89,7 +89,6 @@ export default function Opening() {
               Green Business Awards <span>2027</span>
             </h1>
             <button className="invite-button" onClick={open} autoFocus>
-              <span className="ripple" />
               Launch
             </button>
           </div>

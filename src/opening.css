@@ -104,12 +104,10 @@
   padding: 1.3rem 4.2rem; border-radius: 999px; letter-spacing: .08em; text-transform: uppercase;
   background: #f1e4b3; color: #0b362a; font: 600 clamp(1.2rem, 2.2vw, 1.6rem) var(--font);
   box-shadow: 0 16px 40px -12px rgb(0 0 0 / .7);
-  animation: invite-glow 2s ease-in-out infinite;
 }
+.invite-button { transition: transform .2s ease, background .2s ease; }
+.invite-button:hover { transform: translateY(-2px); background: #f8efcf; }
 .invite-button:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
-.ripple { position: absolute; inset: 0; border-radius: inherit; border: 2px solid #f1e4b3; animation: ripple 2s ease-out infinite; pointer-events: none; }
-@keyframes invite-glow { 50% { box-shadow: 0 0 0 14px rgb(241 228 179 / 0), 0 0 60px 6px rgb(241 228 179 / .45); } }
-@keyframes ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(1.5, 1.9); opacity: 0; } }
 
 /* Celebration: paper leaves and gold flecks fall across the stage */
 .burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
@@ -128,5 +126,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fold, .pelmet, .invite, .stage-page, .spotlight { transition-duration: .4s !important; transition-delay: 0s !important; }
-  .piece, .fold-cloth, .invite-button, .ripple { animation: none !important; }
+  .piece, .fold-cloth { animation: none !important; }
 }
