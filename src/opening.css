@@ -1,0 +1,153 @@
+/* /opening: velvet curtains over the landing page */
+.ceremony { position: relative; min-height: 100vh; }
+.ceremony.is-closed { height: 100vh; overflow: hidden; }
+
+.stage-page { transition: transform 3.8s cubic-bezier(.2,.7,.2,1), filter 3.8s ease; }
+.is-closed .stage-page { transform: scale(0.96); filter: brightness(0.55) blur(2px); }
+.is-opening .stage-page { transform: scale(1); filter: none; transition-delay: 1s; }
+
+.curtains { position: fixed; inset: 0; z-index: 50; cursor: pointer; overflow: hidden; }
+
+/* Drapes: each side is a row of velvet folds that bunch up as the curtain is drawn */
+.drape {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; pointer-events: none;
+  transition: transform 5s cubic-bezier(.55, .02, .25, 1) .2s;
+}
+.drape-left { left: 0; }
+.drape-right { right: 0; transform: scaleX(-1); }   /* mirror: fold 0 is always the outer one */
+/* While the folds gather, the whole drape travels out past its edge of the screen,
+   so the gathered velvet leaves the stage instead of covering the page. */
+.is-opening .drape-left { transform: translateX(-30%); }
+.is-opening .drape-right { transform: scaleX(-1) translateX(-30%); }
+
+.fold {
+  --w: calc(100% / var(--n));
+  position: absolute; top: 0; bottom: 0;
+  left: calc(var(--w) * var(--i) - 0.4%);
+  width: calc(var(--w) + 0.8%);
+  transform-origin: 0 0;
+  /* drawn: every fold slides to the side wall and squeezes into a tight bunch */
+  --gathered: calc((var(--i) * 0.22 - var(--i)) * 100%);
+  transition: transform 4.8s cubic-bezier(.55, .02, .25, 1);
+  transition-delay: calc((var(--n) - 1 - var(--i)) * 0.11s);
+}
+.is-opening .fold { transform: translateX(var(--gathered)) scaleX(0.42); }
+
+/* One fold of velvet: a rounded tube, lit from the front, darker at the top and floor */
+.fold-cloth {
+  position: absolute; inset: 0 0 6px 0; transform-origin: 50% 0;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / .45), transparent 16%, transparent 78%, rgb(0 0 0 / .5)),
+    linear-gradient(90deg, #08180e 0%, #173a22 18%, #2f6e3f 42%, #4f9a5f 50%, #2f6e3f 58%, #173a22 82%, #08180e 100%);
+  border-bottom-left-radius: 45% 14px; border-bottom-right-radius: 45% 14px;
+  box-shadow: inset 0 -10px 0 -4px #c9b46e, 0 6px 8px -2px rgb(0 0 0 / .55);   /* gold hem resting on the floor */
+}
+.fold:nth-child(odd) .fold-cloth { filter: brightness(.9); }
+.fold:nth-child(3n) .fold-cloth { filter: brightness(1.06); }
+
+/* Waiting: the fabric breathes. Opening: the hem lags behind the pull, then swings back and settles. */
+.is-closed .fold-cloth { animation: breathe 7s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+.is-opening .fold-cloth {
+  animation: swing 5.4s cubic-bezier(.3, .1, .3, 1) both;
+  animation-delay: calc((var(--n) - 1 - var(--i)) * 0.11s);
+}
+@keyframes breathe { 50% { transform: skewX(0.5deg) scaleY(1.004); } }
+@keyframes swing {
+  0% { transform: skewX(0); }
+  25% { transform: skewX(7deg); }
+  55% { transform: skewX(-3deg); }
+  78% { transform: skewX(1.2deg); }
+  100% { transform: skewX(0); }
+}
+
+/* Light: a warm spot on the curtain that fades as it parts */
+.spotlight {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(42vw 60vh at 50% 58%, rgb(255 244 200 / .22), transparent 70%),
+              radial-gradient(120vw 100vh at 50% 50%, transparent 55%, rgb(0 0 0 / .55));
+  transition: opacity 3.4s ease .6s;
+}
+.is-opening .spotlight { opacity: 0; }
+
+/* Swag valance across the top; it rises out of view once the curtains are drawn */
+.valance {
+  /* meet: the whole swag depth always shows; height follows the screen's
+     shorter side so ultrawide and portrait screens both get a full valance */
+  position: absolute; left: 0; top: 0; width: 100%; z-index: 2; overflow: visible;
+  height: clamp(110px, min(18.75vw, 30vh), 360px);
+  transition: transform 2.2s cubic-bezier(.65,0,.25,1) 2.9s;
+}
+.is-opening .valance { transform: translateY(-105%); }
+
+/* Soft light beams falling from the rig onto the curtain */
+.beams {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background:
+    linear-gradient(100deg, transparent 38%, rgb(255 244 200 / .10) 44%, transparent 50%),
+    linear-gradient(80deg, transparent 50%, rgb(255 244 200 / .10) 56%, transparent 62%),
+    linear-gradient(90deg, transparent 45%, rgb(255 244 200 / .07) 50%, transparent 55%);
+  filter: blur(6px);
+  animation: beams 6s ease-in-out infinite;
+  transition: opacity 2.6s ease .5s;
+}
+.is-opening .beams { opacity: 0; }
+@media (orientation: portrait) {
+  .valance { height: clamp(110px, 34vw, 260px); }
+}
+@keyframes beams { 50% { opacity: .65; } }
+
+/* The invitation card in the middle */
+.invite {
+  position: absolute; z-index: 3; left: 50%; top: 58%; transform: translate(-50%, -50%);
+  width: min(92vw, 46rem); text-align: center; color: #fbf6e6; font-family: var(--font);
+  transition: opacity .9s ease, transform 1.1s ease;
+}
+.is-opening .invite { opacity: 0; transform: translate(-50%, -46%) scale(.94); pointer-events: none; }
+
+.invite-logos {
+  display: inline-flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem);
+  background: #fff; border-radius: 999px; padding: .8rem clamp(1.2rem, 3vw, 2rem);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / .7);
+}
+.invite-logos img { height: clamp(28px, 4.2vw, 46px); width: auto; }
+
+.invite-kicker {
+  margin: 2.2rem 0 .4rem; font-size: clamp(.8rem, 1.4vw, 1rem); font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase; color: #f1e4b3;
+}
+.invite-title {
+  margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1.02;
+  font-size: clamp(2.4rem, 6.4vw, 5.2rem); text-shadow: 0 6px 30px rgb(0 0 0 / .5);
+}
+.invite-title span { color: #f1e4b3; }
+
+.invite-button {
+  position: relative; margin-top: 2.6rem; border: 0; cursor: pointer;
+  display: inline-flex; flex-direction: column; align-items: center; gap: .2rem;
+  padding: 1.3rem 4.2rem; border-radius: 999px; letter-spacing: .08em; text-transform: uppercase;
+  background: #f1e4b3; color: #0b362a; font: 600 clamp(1.2rem, 2.2vw, 1.6rem) var(--font);
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / .7);
+}
+.invite-button { transition: transform .2s ease, background .2s ease; }
+.invite-button:hover { transform: translateY(-2px); background: #f8efcf; }
+.invite-button:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+
+/* Celebration: paper leaves and gold flecks fall across the stage */
+.burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.piece {
+  position: absolute; top: -8vh; display: block; opacity: 0;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / .35));
+  animation: fall linear forwards;
+}
+.piece svg { width: 100%; height: 100%; display: block; }
+.piece.fleck { background: linear-gradient(90deg, #f8efcf, #c9b46e); border-radius: 2px; }
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  8% { opacity: 1; }
+  100% { opacity: .9; transform: translate(var(--drift), 115vh) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drape, .fold, .valance, .invite, .stage-page, .spotlight, .beams { transition-duration: .4s !important; transition-delay: 0s !important; }
+  .piece, .fold-cloth, .beams { animation: none !important; }
+}
