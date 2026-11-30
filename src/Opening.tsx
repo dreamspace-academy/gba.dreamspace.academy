@@ -56,6 +56,14 @@ export default function Opening() {
     })
   }, [])
 
+  // No scrollbar on the stage until the curtains are fully open.
+  useEffect(() => {
+    document.documentElement.style.overflow = stage === 'open' ? '' : 'hidden'
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [stage])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') open()
