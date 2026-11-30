@@ -62,20 +62,30 @@
 }
 .is-opening .spotlight { opacity: 0; }
 
-.pelmet {
-  position: absolute; left: 0; right: 0; top: 0; height: 13vh; z-index: 2;
-  background:
-    radial-gradient(60px 34px at 50% 100%, transparent 98%, #0e2417 100%) 0 0 / 120px 100%,
-    linear-gradient(180deg, #0b1d12, #1f4729);
-  border-bottom: 3px solid #f1e4b3;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .55);
+/* Swag valance across the top; it rises out of view once the curtains are drawn */
+.valance {
+  position: absolute; left: 0; top: 0; width: 100%; height: clamp(150px, 26vh, 300px); z-index: 2;
   transition: transform 1.8s cubic-bezier(.65,0,.25,1) 2.4s;
 }
-.is-opening .pelmet { transform: translateY(-110%); }
+.is-opening .valance { transform: translateY(-105%); }
+
+/* Soft light beams falling from the rig onto the curtain */
+.beams {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background:
+    linear-gradient(100deg, transparent 38%, rgb(255 244 200 / .10) 44%, transparent 50%),
+    linear-gradient(80deg, transparent 50%, rgb(255 244 200 / .10) 56%, transparent 62%),
+    linear-gradient(90deg, transparent 45%, rgb(255 244 200 / .07) 50%, transparent 55%);
+  filter: blur(6px);
+  animation: beams 6s ease-in-out infinite;
+  transition: opacity 1.6s ease .3s;
+}
+.is-opening .beams { opacity: 0; }
+@keyframes beams { 50% { opacity: .65; } }
 
 /* The invitation card in the middle */
 .invite {
-  position: absolute; z-index: 3; left: 50%; top: 54%; transform: translate(-50%, -50%);
+  position: absolute; z-index: 3; left: 50%; top: 58%; transform: translate(-50%, -50%);
   width: min(92vw, 46rem); text-align: center; color: #fbf6e6; font-family: var(--font);
   transition: opacity .6s ease, transform .8s ease;
 }
@@ -125,6 +135,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fold, .pelmet, .invite, .stage-page, .spotlight { transition-duration: .4s !important; transition-delay: 0s !important; }
-  .piece, .fold-cloth { animation: none !important; }
+  .fold, .valance, .invite, .stage-page, .spotlight, .beams { transition-duration: .4s !important; transition-delay: 0s !important; }
+  .piece, .fold-cloth, .beams { animation: none !important; }
 }

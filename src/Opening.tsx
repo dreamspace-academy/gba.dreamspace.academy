@@ -1,5 +1,5 @@
 // /opening: the launch ceremony. Velvet curtains cover the landing page; one touch
-// (or Enter / Space) draws them open, lifts the pelmet and releases a shower of
+// (or Enter / Space) draws them open, lifts the swag valance and releases a shower of
 // paper leaves and gold flecks, then hands over to the live landing page.
 // Press R to close the curtains again for a rehearsal.
 import { useCallback, useEffect, useState } from 'react'
@@ -40,6 +40,61 @@ function Drape({ side }: { side: 'left' | 'right' }) {
         </div>
       ))}
     </div>
+  )
+}
+
+// Swag valance: overlapping scooped festoons across the top of the stage, each
+// built from nested folds (largest first, smaller ones laid over it) so every
+// fold shows as a shaded crescent. The centre swag is larger and sits in front.
+const SWAGS = [
+  { x: -60, w: 540, d: 175, z: 0 },
+  { x: 1660, w: 540, d: 175, z: 0 },
+  { x: 330, w: 640, d: 205, z: 1 },
+  { x: 1270, w: 640, d: 205, z: 1 },
+  { x: 800, w: 780, d: 250, z: 2 },
+]
+const SWAG_FOLDS = 6
+
+function swagPath(x: number, w: number, depth: number, lip: number) {
+  const l = x - w / 2, r = x + w / 2
+  return `M${l},-10 L${r},-10 L${r},${lip} Q${x},${depth * 2 - lip} ${l},${lip} Z`
+}
+
+function Valance() {
+  const ordered = [...SWAGS].sort((a, b) => a.z - b.z)
+  return (
+    <svg className="valance" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="swag-fold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0b1d12" />
+          <stop offset="0.55" stopColor="#23522f" />
+          <stop offset="0.85" stopColor="#4f9a5f" />
+          <stop offset="1" stopColor="#2a5f37" />
+        </linearGradient>
+        <filter id="swag-shadow" x="-10%" y="-10%" width="120%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor="#020a05" floodOpacity="0.6" />
+        </filter>
+      </defs>
+      <rect x="-100" y="-10" width="1800" height="36" fill="#0b1d12" />
+      {ordered.map((sw) => (
+        <g key={sw.x} filter="url(#swag-shadow)">
+          {Array.from({ length: SWAG_FOLDS }, (_, j) => {
+            const t = j / SWAG_FOLDS
+            const depth = sw.d * (1 - t * 0.78)
+            const w = sw.w * (1 - t * 0.06)
+            return (
+              <path
+                key={j}
+                d={swagPath(sw.x, w, depth, 18 + t * 6)}
+                fill="url(#swag-fold)"
+                stroke={j === 0 ? '#c9b46e' : 'rgb(2 10 5 / .35)'}
+                strokeWidth={j === 0 ? 3 : 1.2}
+              />
+            )
+          })}
+        </g>
+      ))}
+    </svg>
   )
 }
 
@@ -84,7 +139,8 @@ export default function Opening() {
           <Drape side="left" />
           <Drape side="right" />
           <div className="spotlight" />
-          <div className="pelmet" />
+          <div className="beams" />
+          <Valance />
 
           <div className="invite">
             <div className="invite-logos">
