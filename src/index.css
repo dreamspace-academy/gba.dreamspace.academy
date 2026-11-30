@@ -6,30 +6,27 @@
 /* Theme tokens: Poster Green kept, with the forest, butter, khaki, olive plate. */
 :root {
   /* Palette plate: docs/palette.png */
-  --green: #296037;      /* Poster Green, brand anchor */
-  --forest: #15301c;     /* Forest, top paper layer and text panel */
-  --butter: #f1e4b3;     /* Butter, accent, Apply button, page paper */
-  --khaki: #c4bd94;      /* Khaki, back paper layer, labels */
-  --olive: #439d5a;      /* Olive, paper layer, icons, leaves */
-  --sage: #367d47;       /* Sage */
+  --green: #064a06;      /* Poster Green, brand anchor */
+  --forest: #0b362a;     /* Forest, deep background */
+  --butter: #f1e4b3;     /* Butter, accent and Apply button */
+  --khaki: #c4bd94;      /* Khaki, labels and muted text */
+  --olive: #94ac64;      /* Olive, icons and leaf lines */
 
-  /* Paper-cut greens: back (light) to front (dark) is mint, olive, leaf, green, forest */
-  --leaf: #378149;
-  --mint: #77c58b;
-  --pale: #86cb97;       /* the paper the layers sit on */
-  --mist: #e2f3e7;
-
-  --forest-deep: #0e2417;
+  --forest-deep: #072519;
   --butter-light: #f8efcf;
-  --cream: #fbf6e6;
-  --text-soft: rgb(241 228 179 / 0.8);
-  --text-faint: rgb(196 189 148 / 0.9);
-  --line: rgb(241 228 179 / 0.18);
-  --shadow: rgb(7 37 25 / 0.38);
-  --roof: #9a4a33;       /* clock tower tiles, the one warm accent */
+  --cream: #fbf6e6;      /* headline text on green */
+  --white: #ffffff;
+  --text-soft: rgb(241 228 179 / 0.78);
+  --text-faint: rgb(196 189 148 / 0.85);
+  --line: rgb(241 228 179 / 0.16);
+  --glass: rgb(241 228 179 / 0.06);
 
+  --roof: #9a4a33;
+  /* Height of the paper lagoon band: the drawing is 4:1, so 25vw shows it whole */
+  --band: clamp(200px, 25vw, 440px);
   --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --wrap: 1280px;
+  --radius: 18px;
+  --wrap: 1180px;
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +35,7 @@ html, body { margin: 0; }
 body {
   font-family: var(--font);
   color: var(--cream);
-  background: var(--pale);
+  background: var(--forest-deep);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -48,135 +45,102 @@ body {
   flex-direction: column;
 }
 
-/* Logo bar */
+/* Logo bar: the partner logos are full colour, so they sit on white. */
 .topbar {
-  position: relative;
-  z-index: 5;
-  background: var(--mist);
-  box-shadow: 0 6px 18px -8px var(--shadow);
+  background: var(--white);
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
 }
 
 .topbar-inner {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 12px clamp(20px, 4vw, 48px);
+  padding: 14px clamp(20px, 4vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 32px;
+  gap: 16px 32px;
   flex-wrap: wrap;
 }
 
-.logo { height: clamp(34px, 4.2vw, 50px); width: auto; }
+.logo {
+  height: clamp(34px, 4.4vw, 50px);
+  width: auto;
+}
 
-/* Hero: pale green paper with cut layers stacked over it */
+/* Hero */
 .hero {
   position: relative;
   flex: 1;
   overflow: hidden;
-  background: var(--pale);
   display: flex;
-  min-height: 640px;
-}
-
-/* Paper colours, shared by the edge layers, the portal rings and the sprigs */
-.p-forest { fill: var(--forest); color: var(--forest); }
-.p-green  { fill: var(--green); color: var(--green); }
-.p-sage   { fill: var(--leaf); color: var(--leaf); }
-.p-olive  { fill: var(--olive); color: var(--olive); }
-.p-khaki  { fill: var(--mint); color: var(--mint); }
-
-.paper-layers {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.sheets {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.sheets.is-horizontal { display: none; }
-
-/* A faint light catch along each cut edge */
-.sheet-edge { fill: none; stroke: rgb(255 255 255 / 0.14); stroke-width: 1.4; }
-
-/* Leaf sprigs */
-.sprig { position: absolute; pointer-events: none; filter: drop-shadow(4px 6px 6px var(--shadow)); }
-.sprig path { fill: currentColor; }
-.sprig .stem { fill: none; stroke: currentColor; }
-
-.edge-sprig { width: clamp(120px, 13vw, 190px); z-index: 1; }
-.edge-sprig { transform-origin: 0% 65%; animation: sway 5s ease-in-out infinite; }
-.es-1 { left: 41%; top: 4%; --r: 68deg; color: var(--olive); }
-.es-2 { left: 47%; bottom: 6%; --r: 122deg; color: var(--mint); animation-delay: -1.8s; animation-duration: 6s; }
-.es-3 { left: 50%; top: 46%; --r: 100deg; color: var(--mist); width: clamp(90px, 9vw, 140px); animation-delay: -3s; }
-
-@keyframes sway {
-  0%, 100% { transform: rotate(calc(var(--r) - 4deg)); }
-  50% { transform: rotate(calc(var(--r) + 4deg)); }
+  flex-direction: column;
+  background:
+    radial-gradient(900px 420px at 50% 78%, rgb(134 203 151 / 0.22), transparent 70%),
+    linear-gradient(180deg, #102619 0%, #15301c 45%, #1f4729 100%);
 }
 
 .hero-inner {
   position: relative;
-  z-index: 2;
-  width: 100%;
   max-width: var(--wrap);
+  width: 100%;
   margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 64px) clamp(20px, 4vw, 40px) calc(var(--band) * 0.92);
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 39%) minmax(0, 61%);
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
-  padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 48px);
+  flex: 1;
 }
 
-/* Copy on the forest panel */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   padding: 7px 14px 7px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--glass);
   color: var(--butter);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
-.eyebrow .meta-icon { width: 16px; height: 16px; color: var(--butter); }
+.eyebrow .meta-icon { width: 16px; height: 16px; }
 
 .title {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(2.3rem, 3.9vw, 3.5rem);
-  line-height: 1.03;
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
   letter-spacing: -0.03em;
-  color: var(--cream);
 }
 
-.year { color: var(--butter); }
+.year {
+  color: var(--butter);
+}
 
 .tagline {
-  margin: 20px 0 0;
-  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  margin: 22px 0 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
   font-weight: 500;
+  color: var(--cream);
+  max-width: 36ch;
   line-height: 1.45;
-  max-width: 34ch;
 }
 
 .lead {
-  margin: 12px 0 0;
-  font-size: 0.95rem;
+  margin: 14px 0 0;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--text-soft);
-  max-width: 46ch;
+  max-width: 52ch;
 }
 
 .actions {
-  margin-top: 30px;
+  margin-top: 36px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -187,312 +151,158 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 30px;
+  padding: 17px 30px;
   border-radius: 999px;
   background: var(--butter);
   color: var(--forest);
   font-weight: 600;
   font-size: 1.05rem;
+  letter-spacing: 0.01em;
   text-decoration: none;
   animation: glow 2.2s ease-in-out infinite;
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.btn-apply .meta-icon { width: 20px; height: 20px; color: var(--forest); transition: transform 0.2s ease; }
+.btn-apply .meta-icon { width: 20px; height: 20px; transition: transform 0.2s ease; }
 .btn-apply:hover { background: var(--butter-light); transform: translateY(-2px); }
 .btn-apply:hover .meta-icon { transform: translateX(3px); }
 .btn-apply:focus-visible { outline: 2px solid var(--butter); outline-offset: 4px; }
-.btn-apply.is-closed { animation: none; background: rgb(241 228 179 / 0.12); color: var(--text-soft); }
 
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(241 228 179 / 0.5), 0 12px 30px -10px rgb(0 0 0 / 0.45); }
-  50% { box-shadow: 0 0 0 12px rgb(241 228 179 / 0), 0 12px 30px -10px rgb(0 0 0 / 0.45); }
+.btn-apply.is-closed {
+  animation: none;
+  background: var(--glass);
+  color: var(--text-soft);
 }
 
-@media (prefers-reduced-motion: reduce) { .btn-apply { animation: none; } }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(241 228 179 / 0.5), 0 12px 30px -10px rgb(241 228 179 / 0.4); }
+  50% { box-shadow: 0 0 0 12px rgb(241 228 179 / 0), 0 12px 40px -6px rgb(241 228 179 / 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-apply { animation: none; }
+}
 
 .btn-ghost {
   color: var(--cream);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   text-decoration: none;
   border-bottom: 1px solid var(--khaki);
   padding-bottom: 2px;
+  transition: border-color 0.2s, color 0.2s;
 }
 
 .btn-ghost:hover { color: var(--butter); border-color: var(--butter); }
 
-.meta {
-  list-style: none;
-  margin: 34px 0 0;
-  padding: 22px 0 0;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 14px;
-  max-width: 420px;
+/* Deadline card */
+.card {
+  background: linear-gradient(180deg, rgb(241 228 179 / 0.09), rgb(241 228 179 / 0.03));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 34px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
 }
 
-.meta li { display: flex; gap: 14px; align-items: flex-start; }
-
-.meta-icon { flex: none; width: 22px; height: 22px; color: var(--olive); }
-
-.meta span {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.84rem;
-  line-height: 1.4;
-  color: var(--text-faint);
-}
-
-.meta strong { color: var(--cream); font-weight: 600; font-size: 0.92rem; }
-
-/* Deadline and countdown, under the buttons */
-.deadline {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  max-width: 420px;
-}
-
-.deadline-label {
-  margin: 0 0 12px;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+.card-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--khaki);
 }
 
-.deadline-label strong { color: var(--cream); font-weight: 600; }
+.card-date {
+  margin: 6px 0 22px;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 4px 8px;
+  padding: 14px 4px 12px;
   border-radius: 12px;
-  background: rgb(241 228 179 / 0.07);
+  background: rgb(7 37 25 / 0.6);
   border: 1px solid var(--line);
 }
 
 .unit-value {
-  font-size: 1.45rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  color: var(--butter);
 }
 
 .unit-label {
-  margin-top: 3px;
-  font-size: 0.62rem;
+  margin-top: 4px;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
 
-.card-closed { margin: 0; color: var(--text-soft); font-size: 0.9rem; }
+.card-closed { margin: 0; color: var(--text-soft); }
 
-/* The portal: concentric paper rings framing a Batticaloa scene */
-.art {
+.meta {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px;
+}
+
+.meta li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.meta-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--olive);
+}
+
+.meta span {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 18px;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  line-height: 1.45;
 }
 
-.portal {
-  position: relative;
-  width: clamp(320px, 33vw, 480px);
-  aspect-ratio: 1;
+.meta strong {
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
-.rings, .scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-
-.scene { overflow: visible; }
-
-.sun { fill: var(--mist); stroke: var(--mint); stroke-width: 0.25; }
-.trees-back { fill: var(--mint); }
-.trees-mid { fill: var(--olive); }
-.tree-trunk { fill: var(--leaf); }
-
-.cluster path { fill: currentColor; }
-.cluster .cluster-stem { fill: none; stroke: currentColor; stroke-width: 0.45; stroke-linecap: round; }
-.cluster-sway { transform-origin: 0 0; animation: frond 5s ease-in-out infinite; }
-.c-alt .cluster-sway { animation-duration: 6.2s; animation-delay: -2s; }
-.c-tucked { color: inherit; }
-.c-ground { color: var(--leaf); }
-.c-ground.c-alt { color: var(--olive); }
-
-.lh-body { fill: var(--cream); }
-.lh-band { fill: var(--mint); }
-.lh-gallery { fill: var(--forest); }
-.lh-lantern { fill: var(--leaf); }
-.lh-light { fill: var(--mist); animation: beacon 3s ease-in-out infinite; }
-
-.ct-body { fill: var(--cream); }
-.ct-steps line { stroke: var(--mint); stroke-width: 0.22; }
-.ct-face { fill: var(--white, #fff); stroke: var(--forest); stroke-width: 0.25; }
-.ct-hands { stroke: var(--forest); stroke-width: 0.25; stroke-linecap: round; }
-.ct-roof { fill: var(--roof); }
-.ct-finial { stroke: var(--forest); stroke-width: 0.35; }
-
-.bridge rect { fill: var(--leaf); }
-.bridge path { stroke: var(--leaf); }
-
-.water { animation: drift linear infinite; }
-.w-back  { fill: var(--leaf); animation-duration: 14s; --wl: -12px; }
-.w-mid   { fill: var(--green); animation-duration: 10s; --wl: -15px; animation-direction: reverse; }
-.w-front { fill: var(--forest); animation-duration: 8s; --wl: -18px; }
-
-@keyframes drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--wl)); }
-}
-
-.boat { animation: bob 4s ease-in-out infinite; transform-origin: 50.4px 70px; }
-.boat-hull { fill: var(--forest); }
-.boat-mast { stroke: var(--forest); stroke-width: 0.35; }
-.boat-sail { fill: var(--mist); }
-
-.trunk { fill: var(--forest); }
-.crown { fill: var(--forest); animation: frond 4.5s ease-in-out infinite; }
-.palm:nth-child(2) .crown { animation-duration: 5.2s; animation-delay: -1.5s; }
-.palm:nth-child(3) .crown { animation-duration: 3.8s; animation-delay: -0.7s; }
-
-.birds path { fill: none; stroke: var(--forest); stroke-width: 0.3; stroke-linecap: round; }
-.birds { animation: fly 22s linear infinite; }
-
-.fish-body { fill: var(--olive); }
-.fish-eye { fill: var(--forest); }
-.fish { animation: swim linear infinite; }
-.f-1 { animation-duration: 16s; }
-.f-2 { animation-duration: 20s; animation-direction: reverse; animation-delay: -6s; }
-.f-3 { animation-duration: 13s; animation-delay: -9s; }
-.f-2 .fish-body { fill: var(--mint); }
-.leaper { transform: translate(60px, 79px); }
-.f-leap { animation: leap 7s ease-in-out infinite; transform-origin: 0 0; }
-.f-leap .fish-body { fill: var(--mist); }
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(0.8px) rotate(2deg); }
-}
-
-@keyframes frond {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
-}
-
-@keyframes fly {
-  from { transform: translateX(-40px); }
-  to { transform: translateX(60px); }
-}
-
-@keyframes swim {
-  from { transform: translateX(10px); }
-  to { transform: translateX(95px); }
-}
-
-@keyframes leap {
-  0%, 62% { transform: translate(0, 4px) rotate(-60deg); opacity: 0; }
-  66% { opacity: 1; }
-  74% { transform: translate(4px, -6px) rotate(0deg); }
-  82% { transform: translate(8px, 2px) rotate(60deg); opacity: 1; }
-  86%, 100% { transform: translate(9px, 5px) rotate(70deg); opacity: 0; }
-}
-
-@keyframes beacon {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
-
-.weed { fill: var(--leaf); transform-box: fill-box; transform-origin: 50% 100%; animation: weed 3.6s ease-in-out infinite; }
-.weed:nth-of-type(2n) { animation-duration: 4.4s; animation-delay: -1.2s; fill: var(--olive); }
-.bubble { fill: none; stroke: var(--mist); stroke-width: 0.25; opacity: 0; animation: rise 6s ease-in infinite; }
-.bubble:nth-of-type(2) { animation-delay: -2s; }
-.bubble:nth-of-type(3) { animation-delay: -4s; }
-.bubble:nth-of-type(4) { animation-delay: -1s; animation-duration: 7s; }
-
-@keyframes weed {
-  0%, 100% { transform: skewX(-8deg); }
-  50% { transform: skewX(8deg); }
-}
-
-@keyframes rise {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 0.9; }
-  100% { transform: translateY(-14px); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .weed, .bubble, .cluster-sway,
-  .edge-sprig, .water, .boat, .crown, .birds, .fish, .f-leap, .lh-light { animation: none; }
-  .edge-sprig { transform: rotate(var(--r)); }
-}
-
-/* Facts, on a paper card under the portal */
-.art .meta {
-  position: relative;
-  margin: 0;
-  padding: 16px 18px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--mist);
-  box-shadow: 0 14px 28px -14px var(--shadow);
-  max-width: none;
-  width: clamp(320px, 33vw, 480px);
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.art .meta li { flex-direction: column; gap: 6px; }
-.art .meta-icon { color: var(--green); }
-.art .meta strong { color: var(--forest); font-size: 0.84rem; }
-.art .meta span { color: var(--leaf); font-size: 0.76rem; }
-
-/* Credits */
 .credits {
-  background: var(--forest-deep);
+  position: relative;
+  z-index: 2;
+  background: #15301c;
+  width: 100%;
+  padding: 20px max(clamp(20px, 4vw, 40px), calc((100% - var(--wrap)) / 2 + 40px)) 24px;
+  font-size: 0.8rem;
+  line-height: 1.6;
   color: var(--text-faint);
 }
 
-.credits p {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 18px clamp(20px, 4vw, 48px);
-  font-size: 0.78rem;
-  line-height: 1.6;
-}
-
-/* Phones and small tablets: forest panel on top, layers become a band, portal below */
-@media (max-width: 900px) {
-  .hero { flex-direction: column; min-height: 0; }
-  .hero-inner { display: contents; }
-  .copy {
-    order: 1;
-    position: relative;
-    z-index: 2;
-    background: var(--forest);
-    padding: 40px clamp(20px, 5vw, 40px) 8px;
-  }
-  .paper-layers { order: 2; position: relative; inset: auto; height: 230px; margin-top: -1px; }
-  .sheets.is-vertical { display: none; }
-  .sheets.is-horizontal { display: block; }
-  .edge-sprig { display: none; }
-  .art { order: 3; justify-content: center; padding: 8px 16px 40px; position: relative; z-index: 2; }
-  .art { align-items: center; }
-  .portal, .art .meta { width: min(92vw, 440px); }
+@media (max-width: 880px) {
+  .hero-inner { grid-template-columns: 1fr; align-content: center; }
 }
 
 @media (max-width: 560px) {
@@ -501,3 +311,92 @@ body {
   .btn-apply { justify-content: center; }
   .btn-ghost { align-self: center; }
 }
+
+/* Paper-cut lagoon behind the content */
+.landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--band);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sun { fill: #a2d7af; }
+.bird path { fill: none; stroke: #69bf7e; stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.6s ease-in-out infinite alternate; }
+.bird { animation: fly linear infinite; }
+.b1 { animation-duration: 24s; animation-delay: -4s; }
+.b2 { animation-duration: 34s; animation-delay: -20s; }
+.b2 path { animation-duration: 0.8s; }
+.b3 { animation-duration: 19s; animation-delay: -11s; }
+.b3 path { animation-duration: 0.45s; }
+.b4 { animation-duration: 42s; animation-delay: -30s; }
+.b4 path { animation-duration: 0.9s; stroke-width: 2.4; }
+
+.landmarks { fill: #46a45e; }
+.landmarks .detail, .landmarks .steps line { fill: #69bf7e; stroke: #69bf7e; stroke-width: 2; }
+.landmarks .clock-face { fill: #cdead4; }
+.landmarks .clock-hands { stroke: #1f4729; stroke-width: 2.2; stroke-linecap: round; }
+.landmarks .roof { fill: var(--roof); }
+.landmarks .finial { stroke: #46a45e; stroke-width: 3; }
+.bridge rect { fill: #3a884e; }
+.bridge path { stroke: #3a884e; }
+.beacon { fill: var(--butter); animation: beacon 3s ease-in-out infinite; }
+
+.water { animation: drift linear infinite; }
+.w1 { fill: #2e6b3d; animation-duration: 16s; --wl: -160px; }
+.w2 { fill: #23522f; animation-duration: 12s; --wl: -200px; animation-direction: reverse; }
+.w3 { fill: #1f4729; animation-duration: 10s; --wl: -240px; }
+
+.boat { fill: #183921; stroke: #183921; animation: bob 4s ease-in-out infinite; }
+.boat .sail { fill: #a2d7af; stroke: none; }
+
+.fish .body { fill: #69bf7e; }
+.fish .belly { fill: #a2d7af; }
+.fish .fin { fill: #46a45e; }
+.fish .gill { fill: none; stroke: #2e6b3d; stroke-width: 1.4; stroke-linecap: round; }
+.fish .eye { fill: #e2f3e7; }
+.fish .pupil { fill: #15301c; }
+.fish .tail { transform-box: fill-box; transform-origin: 100% 50%; animation: tail 0.7s ease-in-out infinite alternate; }
+.fish { animation: swim linear infinite; }
+.f-1 { animation-duration: 22s; }
+.f-2 { animation-duration: 28s; animation-direction: reverse; animation-delay: -9s; }
+.f-2 .body { fill: #46a45e; }
+.f-2 .belly { fill: #69bf7e; }
+.leaper { transform: translate(1010px, 500px); }
+.f-leap { animation: leap 8s ease-in-out infinite; }
+.f-leap .body { fill: #a2d7af; }
+.f-leap .belly { fill: #e2f3e7; }
+
+.crown { animation: frond 4.6s ease-in-out infinite; }
+.palm:nth-child(2) .crown { animation-duration: 5.4s; animation-delay: -1.6s; }
+.palm:nth-child(3) .crown { animation-duration: 4s; animation-delay: -0.8s; }
+
+.leaves path { fill: currentColor; }
+.leaves .leaf-stem { fill: none; stroke: currentColor; stroke-width: 0.5; stroke-linecap: round; }
+.leaves { animation: frond 5.5s ease-in-out infinite; transform-origin: 0 0; }
+
+@keyframes tail { from { transform: skewY(-12deg) scaleX(0.92); } to { transform: skewY(12deg) scaleX(1); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--wl)); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(5px) rotate(1.5deg); } }
+@keyframes frond { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes fly { from { transform: translateX(-60px); } to { transform: translateX(1660px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+@keyframes swim { from { transform: translateX(-80px); } to { transform: translateX(1680px); } }
+@keyframes beacon { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes leap {
+  0%, 60% { transform: translate(0, 30px) rotate(-60deg); opacity: 0; }
+  64% { opacity: 1; }
+  73% { transform: translate(30px, -45px) rotate(0deg); }
+  82% { transform: translate(60px, 10px) rotate(60deg); opacity: 1; }
+  86%, 100% { transform: translate(66px, 36px) rotate(70deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water, .boat, .fish, .f-leap, .crown, .leaves, .bird, .bird path, .beacon, .fish .tail { animation: none; }
+}
+
+/* The card floats over the lagoon, so give it a solid enough body */
+.card { background: linear-gradient(180deg, rgb(21 48 28 / 0.82), rgb(21 48 28 / 0.68)); }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import dsaLogo from './assets/logos/dreamspace-academy.svg'
 import bmcLogo from './assets/logos/batticaloa-municipal-council.webp'
 import chamberLogo from './assets/logos/batticaloa-chamber-of-commerce.webp'
-import { PaperLayers, Portal } from './papercut'
+import { Landscape } from './papercut'
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdDWGRM2FZ4IU4oDclbTAasUMIiraXJoNP2OPa2_IJhh8yy4Q/viewform'
@@ -68,7 +68,7 @@ export default function App() {
       </header>
 
       <main className="hero">
-        <PaperLayers />
+        <Landscape />
 
         <div className="hero-inner">
           <section className="copy">
@@ -106,33 +106,30 @@ export default function App() {
                 Rules and eligibility criteria
               </a>
             </div>
-
-            <div className="deadline">
-              <p className="deadline-label">
-                Applications close <strong>31 December 2026</strong>
-              </p>
-              {t.open ? (
-                <div className="countdown" role="timer" aria-live="off">
-                  {[
-                    ['Days', t.days],
-                    ['Hours', t.hours],
-                    ['Mins', t.minutes],
-                    ['Secs', t.seconds],
-                  ].map(([label, value]) => (
-                    <div className="unit" key={label}>
-                      <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
-                      <span className="unit-label">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="card-closed">Applications are now closed. Thank you!</p>
-              )}
-            </div>
           </section>
 
-          <aside className="art">
-            <Portal />
+          <aside className="card" aria-label="Application deadline">
+            <p className="card-label">Application deadline</p>
+            <p className="card-date">31 December 2026</p>
+
+            {t.open ? (
+              <div className="countdown" role="timer" aria-live="off">
+                {[
+                  ['Days', t.days],
+                  ['Hours', t.hours],
+                  ['Mins', t.minutes],
+                  ['Secs', t.seconds],
+                ].map(([label, value]) => (
+                  <div className="unit" key={label}>
+                    <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
+                    <span className="unit-label">{label}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="card-closed">Applications are now closed. Thank you for your interest!</p>
+            )}
+
             <ul className="meta">
               <li>
                 <Icon d={ICONS.fee} />
@@ -145,7 +142,7 @@ export default function App() {
                 <Icon d={ICONS.lang} />
                 <span>
                   <strong>Apply in Tamil or English</strong>
-                  Fill in the form in either language
+                  Fill in the application form in either language
                 </span>
               </li>
               <li>
@@ -158,15 +155,14 @@ export default function App() {
             </ul>
           </aside>
         </div>
+
       </main>
 
       <footer className="credits">
-        <p>
-          Jointly initiated by DreamSpace Academy and the Batticaloa Municipal Council, in
-          collaboration with the Central Environmental Authority (CEA), the Industrial Development
-          Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
-          Agriculture.
-        </p>
+        Jointly initiated by DreamSpace Academy and the Batticaloa Municipal Council, in
+        collaboration with the Central Environmental Authority (CEA), the Industrial Development
+        Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
+        Agriculture.
       </footer>
     </div>
   )
