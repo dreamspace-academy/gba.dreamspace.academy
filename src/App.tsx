@@ -7,7 +7,9 @@ import { Landscape } from './papercut'
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdDWGRM2FZ4IU4oDclbTAasUMIiraXJoNP2OPa2_IJhh8yy4Q/viewform'
 const CRITERIA_URL =
-  'https://docs.google.com/document/d/1vBrQO-mAxsZyh0XMz5wswFkX4lWm9JlJYKY7hqpdBIA/edit?usp=sharing'
+  'https://docs.google.com/document/d/1vBrQO-mAxsZyh0XMz5wswFkX4lWm9JlJYKY7hqpdBIA/'
+const CRITERIA_TA_URL =
+  'https://docs.google.com/document/d/1feNNVAA4FHE4X-ZnHYYRTS-AwHMwW93JyUTgPQcNpxI/'
 
 // Applications close at the end of 31 December 2026, Sri Lanka time (UTC+5:30).
 const CLOSES_AT = new Date('2027-01-01T00:00:00+05:30').getTime()
@@ -104,9 +106,17 @@ export default function App() {
               ) : (
                 <span className="btn-apply is-closed">Applications closed</span>
               )}
-              <a className="btn-ghost" href={CRITERIA_URL} target="_blank" rel="noopener noreferrer">
-                Rules and eligibility criteria
-              </a>
+              <div className="criteria">
+                <span className="criteria-label">Rules and eligibility criteria</span>
+                <span className="criteria-links">
+                  <a className="btn-ghost" href={CRITERIA_URL} target="_blank" rel="noopener noreferrer" hrefLang="en">
+                    English
+                  </a>
+                  <a className="btn-ghost" href={CRITERIA_TA_URL} target="_blank" rel="noopener noreferrer" hrefLang="ta" lang="ta">
+                    தமிழ்
+                  </a>
+                </span>
+              </div>
             </div>
           </section>
 

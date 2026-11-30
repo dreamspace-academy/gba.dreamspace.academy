@@ -196,6 +196,11 @@ body {
   transition: border-color 0.2s, color 0.2s;
 }
 
+.criteria { display: flex; flex-direction: column; gap: 0.35rem; }
+.criteria-label { font-size: 0.8rem; color: var(--text-faint); }
+.criteria-links { display: flex; gap: 1.25rem; }
+.btn-ghost[lang='ta'] { font-family: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', var(--font); }
+
 .btn-ghost:hover { color: var(--butter); border-color: var(--butter); }
 
 /* Deadline card */
@@ -314,7 +319,7 @@ body {
   .topbar-inner { justify-content: center; }
   .actions { flex-direction: column; align-items: stretch; text-align: center; }
   .btn-apply { justify-content: center; }
-  .btn-ghost { align-self: center; }
+  .criteria { align-self: center; align-items: center; }
 }
 
 /* Paper-cut lagoon behind the content */
