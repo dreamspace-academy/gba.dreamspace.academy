@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import dsaLogo from './assets/logos/dreamspace-academy.svg'
 import bmcLogo from './assets/logos/batticaloa-municipal-council.webp'
 import chamberLogo from './assets/logos/batticaloa-chamber-of-commerce.webp'
+import { PaperLayers, Portal, Sprig } from './papercut'
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdDWGRM2FZ4IU4oDclbTAasUMIiraXJoNP2OPa2_IJhh8yy4Q/viewform'
@@ -67,14 +68,10 @@ export default function App() {
       </header>
 
       <main className="hero">
-        <div className="hero-bg" aria-hidden="true">
-          <svg className="leaf leaf-a" viewBox="0 0 200 200">
-            <path d="M170 20C80 20 30 70 30 140c0 15 3 28 8 38C55 120 95 90 140 70 100 100 70 135 55 185c10 5 23 8 37 8 70 0 110-60 78-173Z" />
-          </svg>
-          <svg className="leaf leaf-b" viewBox="0 0 200 200">
-            <path d="M170 20C80 20 30 70 30 140c0 15 3 28 8 38C55 120 95 90 140 70 100 100 70 135 55 185c10 5 23 8 37 8 70 0 110-60 78-173Z" />
-          </svg>
-        </div>
+        <PaperLayers />
+        <Sprig className="edge-sprig es-1" />
+        <Sprig className="edge-sprig es-2" leaves={4} />
+        <Sprig className="edge-sprig es-3" />
 
         <div className="hero-inner">
           <section className="copy">
@@ -112,30 +109,33 @@ export default function App() {
                 Rules and eligibility criteria
               </a>
             </div>
+
+            <div className="deadline">
+              <p className="deadline-label">
+                Applications close <strong>31 December 2026</strong>
+              </p>
+              {t.open ? (
+                <div className="countdown" role="timer" aria-live="off">
+                  {[
+                    ['Days', t.days],
+                    ['Hours', t.hours],
+                    ['Mins', t.minutes],
+                    ['Secs', t.seconds],
+                  ].map(([label, value]) => (
+                    <div className="unit" key={label}>
+                      <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
+                      <span className="unit-label">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="card-closed">Applications are now closed. Thank you!</p>
+              )}
+            </div>
           </section>
 
-          <aside className="card" aria-label="Application deadline">
-            <p className="card-label">Application deadline</p>
-            <p className="card-date">31 December 2026</p>
-
-            {t.open ? (
-              <div className="countdown" role="timer" aria-live="off">
-                {[
-                  ['Days', t.days],
-                  ['Hours', t.hours],
-                  ['Mins', t.minutes],
-                  ['Secs', t.seconds],
-                ].map(([label, value]) => (
-                  <div className="unit" key={label}>
-                    <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
-                    <span className="unit-label">{label}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="card-closed">Applications are now closed. Thank you for your interest!</p>
-            )}
-
+          <aside className="art">
+            <Portal />
             <ul className="meta">
               <li>
                 <Icon d={ICONS.fee} />
@@ -148,7 +148,7 @@ export default function App() {
                 <Icon d={ICONS.lang} />
                 <span>
                   <strong>Apply in Tamil or English</strong>
-                  Fill in the application form in either language
+                  Fill in the form in either language
                 </span>
               </li>
               <li>
@@ -161,14 +161,16 @@ export default function App() {
             </ul>
           </aside>
         </div>
+      </main>
 
-        <footer className="credits">
+      <footer className="credits">
+        <p>
           Jointly initiated by DreamSpace Academy and the Batticaloa Municipal Council, in
           collaboration with the Central Environmental Authority (CEA), the Industrial Development
           Board (IDB), Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
           Agriculture.
-        </footer>
-      </main>
+        </p>
+      </footer>
     </div>
   )
 }
