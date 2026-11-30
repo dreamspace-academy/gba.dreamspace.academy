@@ -27,6 +27,22 @@ const PIECES = Array.from({ length: 70 }, (_, i) => ({
   tone: ['#a2d7af', '#69bf7e', '#46a45e', '#cdead4', '#f1e4b3'][i % 5],
 }))
 
+// A stage drape made of velvet folds. Index 0 is the outer fold, the last one is the
+// leading edge that is pulled first; each fold follows a beat later, so the
+// fabric bunches up at the side like a real traveller curtain.
+const FOLDS = 14
+function Drape({ side }: { side: 'left' | 'right' }) {
+  return (
+    <div className={`drape drape-${side}`}>
+      {Array.from({ length: FOLDS }, (_, i) => (
+        <div key={i} className="fold" style={{ ['--i' as string]: i, ['--n' as string]: FOLDS }}>
+          <div className="fold-cloth" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const LEAF = 'M0,12 C6,0 18,0 24,12 C18,24 6,24 0,12 Z'
 
 export default function Opening() {
@@ -57,8 +73,9 @@ export default function Opening() {
 
       {stage !== 'open' && (
         <div className="curtains" onClick={open} role="presentation">
-          <div className="curtain curtain-left" />
-          <div className="curtain curtain-right" />
+          <Drape side="left" />
+          <Drape side="right" />
+          <div className="spotlight" />
           <div className="pelmet" />
 
           <div className="invite">
