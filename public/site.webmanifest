@@ -1,0 +1,11 @@
+{
+  "name": "Green Business Awards 2027, Batticaloa",
+  "short_name": "Green Awards",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#15301c",
+  "background_color": "#ffffff",
+  "display": "browser"
+}

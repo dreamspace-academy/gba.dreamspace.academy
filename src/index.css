@@ -1,16 +1,421 @@
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+/* Theme tokens: Poster Green kept, with the forest, butter, khaki, olive plate. */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1a1a1a;
-  background: #ffffff;
+  /* Palette plate: docs/palette.png */
+  --green: #064a06;      /* Poster Green, brand anchor */
+  --forest: #0b362a;     /* Forest, deep background */
+  --butter: #f1e4b3;     /* Butter, accent and Apply button */
+  --khaki: #c4bd94;      /* Khaki, labels and muted text */
+  --olive: #94ac64;      /* Olive, icons and leaf lines */
+
+  --forest-deep: #072519;
+  --butter-light: #f8efcf;
+  --cream: #fbf6e6;      /* headline text on green */
+  --white: #ffffff;
+  --text-soft: rgb(241 228 179 / 0.78);
+  --text-faint: rgb(196 189 148 / 0.85);
+  --line: rgb(241 228 179 / 0.16);
+  --glass: rgb(241 228 179 / 0.06);
+
+  --roof: #9a4a33;
+  /* Height of the paper lagoon band: the drawing is 1600 by 440, so 27.5vw shows it whole */
+  /* Height of the paper lagoon band. The drawing is a wide panorama cropped at the
+     sides (xMidYMax slice), so the band follows the screen height, not the width. */
+  /* never shorter than width / 6.36 (the drawing's ratio), or the top gets sliced off */
+  --band: max(15.8vw, clamp(13.125rem, min(27.5vw, 42vh), 40rem));
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 1.125rem;
+  --wrap: 73.75rem;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+html, body { margin: 0; }
 
-.placeholder {
+body {
+  font-family: var(--font);
+  color: var(--cream);
+  background: var(--forest-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo bar: the partner logos are full colour, so they sit on white. */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+}
+
+.topbar-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0.875rem clamp(1.25rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  height: clamp(2.125rem, 4.4vw, 3.125rem);
+  width: auto;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(56.25rem 26.25rem at 50% 78%, rgb(134 203 151 / 0.22), transparent 70%),
+    linear-gradient(180deg, #102619 0%, #15301c 45%, #1f4729 100%);
+}
+
+.hero-inner {
+  position: relative;
+  max-width: var(--wrap);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) calc(var(--band) + 0.5rem);
+  z-index: 2;
   display: grid;
-  place-content: center;
-  text-align: center;
-  padding: 2rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.9fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  flex: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.4375rem 0.875rem 0.4375rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 62.4375rem;
+  background: var(--glass);
+  color: var(--butter);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow .meta-icon { width: 1rem; height: 1rem; }
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.year {
+  color: var(--butter);
+}
+
+.tagline {
+  margin: 1.375rem 0 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 500;
+  color: var(--cream);
+  max-width: 36ch;
+  line-height: 1.45;
+}
+
+.lead {
+  margin: 0.875rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+  max-width: 52ch;
+}
+
+.actions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.375rem;
+}
+
+.btn-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.0625rem 1.875rem;
+  border-radius: 62.4375rem;
+  background: var(--butter);
+  color: var(--forest);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  animation: glow 2.2s ease-in-out infinite;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-apply .meta-icon { width: 1.25rem; height: 1.25rem; transition: transform 0.2s ease; }
+.btn-apply:hover { background: var(--butter-light); transform: translateY(-2px); }
+.btn-apply:hover .meta-icon { transform: translateX(3px); }
+.btn-apply:focus-visible { outline: 2px solid var(--butter); outline-offset: 4px; }
+
+.btn-apply.is-closed {
+  animation: none;
+  background: var(--glass);
+  color: var(--text-soft);
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(241 228 179 / 0.5), 0 0.75rem 1.875rem -10px rgb(241 228 179 / 0.4); }
+  50% { box-shadow: 0 0 0 0.75rem rgb(241 228 179 / 0), 0 0.75rem 2.5rem -6px rgb(241 228 179 / 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-apply { animation: none; }
+}
+
+.btn-ghost {
+  color: var(--cream);
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--khaki);
+  padding-bottom: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.criteria { display: flex; flex-direction: column; gap: 0.35rem; }
+.criteria-label { font-size: 0.8rem; color: var(--text-faint); }
+.criteria-links { display: flex; gap: 1.25rem; }
+.btn-ghost[lang='ta'] { font-family: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', var(--font); }
+
+.btn-ghost:hover { color: var(--butter); border-color: var(--butter); }
+
+/* Deadline card */
+.card {
+  background: linear-gradient(180deg, rgb(241 228 179 / 0.09), rgb(241 228 179 / 0.03));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.125rem);
+  backdrop-filter: blur(0.75rem);
+  box-shadow: 0 1.875rem 3.75rem -30px rgb(0 0 0 / 0.6);
+}
+
+.card-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--khaki);
+}
+
+.card-date {
+  margin: 0.375rem 0 1.375rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.875rem 4px 0.75rem;
+  border-radius: 0.75rem;
+  background: rgb(7 37 25 / 0.6);
+  border: 1px solid var(--line);
+}
+
+.unit-value {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.unit-label {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.card-closed { margin: 0; color: var(--text-soft); }
+
+.meta {
+  list-style: none;
+  margin: 1.625rem 0 0;
+  padding: 1.375rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1rem;
+}
+
+.meta li {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+
+.meta-icon {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--olive);
+}
+
+.meta span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  line-height: 1.45;
+}
+
+.meta strong {
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.credits {
+  position: relative;
+  z-index: 2;
+  background: #15301c;
+  width: 100%;
+  padding: 1.25rem max(clamp(1.25rem, 4vw, 2.5rem), calc((100% - var(--wrap)) / 2 + 2.5rem)) 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+/* Phones and portrait tablets: one column, content from the top */
+@media (max-width: 880px), (max-width: 1100px) and (orientation: portrait) {
+  .hero-inner { grid-template-columns: 1fr; align-content: start; align-items: start; }
+  .card { max-width: 40rem; }
+}
+
+@media (max-width: 560px) {
+  .topbar-inner { justify-content: center; }
+  .actions { flex-direction: column; align-items: stretch; text-align: center; }
+  .btn-apply { justify-content: center; }
+  .criteria { align-self: center; align-items: center; }
+}
+
+/* Paper-cut lagoon behind the content */
+.landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--band);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sun { fill: #a2d7af; }
+.bird path { fill: none; stroke: #69bf7e; stroke-width: 3; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.6s ease-in-out infinite alternate; }
+.bird { animation: fly linear infinite; }
+.b1 { animation-duration: 40s; animation-delay: -4s; }
+.b2 { animation-duration: 56s; animation-delay: -20s; }
+.b2 path { animation-duration: 0.8s; }
+.b3 { animation-duration: 32s; animation-delay: -11s; }
+.b3 path { animation-duration: 0.45s; }
+.b4 { animation-duration: 70s; animation-delay: -30s; }
+.b4 path { animation-duration: 0.9s; stroke-width: 2.4; }
+
+.landmarks { fill: #46a45e; }
+.landmarks .detail, .landmarks .steps line { fill: #69bf7e; stroke: #69bf7e; stroke-width: 2; }
+.landmarks .clock-face { fill: #cdead4; }
+.landmarks .clock-hands { stroke: #1f4729; stroke-width: 2.2; stroke-linecap: round; }
+.landmarks .roof { fill: var(--roof); }
+.landmarks .finial { stroke: #46a45e; stroke-width: 3; }
+.bridge rect { fill: #3a884e; }
+.bridge path { stroke: #3a884e; }
+.beacon { fill: var(--butter); animation: beacon 3s ease-in-out infinite; }
+
+.water { animation: drift linear infinite; }
+.w1 { fill: #2e6b3d; animation-duration: 16s; --wl: -160px; }
+.w2 { fill: #23522f; animation-duration: 12s; --wl: -200px; animation-direction: reverse; }
+.w3 { fill: #1f4729; animation-duration: 10s; --wl: -240px; }
+
+.boat { fill: #183921; stroke: #183921; animation: bob 4s ease-in-out infinite; }
+.boat .sail { fill: #a2d7af; stroke: none; }
+
+.fish .body { fill: #69bf7e; }
+.fish .belly { fill: #a2d7af; }
+.fish .fin { fill: #46a45e; }
+.fish .gill { fill: none; stroke: #2e6b3d; stroke-width: 1.4; stroke-linecap: round; }
+.fish .eye { fill: #e2f3e7; }
+.fish .pupil { fill: #15301c; }
+.fish .tail { transform-box: fill-box; transform-origin: 100% 50%; animation: tail 0.7s ease-in-out infinite alternate; }
+.fish { animation: swim linear infinite; }
+.f-1 { animation-duration: 38s; }
+.f-2 { animation-duration: 48s; animation-direction: reverse; animation-delay: -9s; }
+.f-2 .body { fill: #46a45e; }
+.f-2 .belly { fill: #69bf7e; }
+.leaper { transform: translate(1610px, 500px); }
+.f-leap { animation: leap 8s ease-in-out infinite; }
+.f-leap .body { fill: #a2d7af; }
+.f-leap .belly { fill: #e2f3e7; }
+
+.crown { animation: frond 4.6s ease-in-out infinite; }
+.palm:nth-child(2) .crown { animation-duration: 5.4s; animation-delay: -1.6s; }
+.palm:nth-child(3) .crown { animation-duration: 4s; animation-delay: -0.8s; }
+
+.leaves path { fill: currentColor; }
+.leaves .leaf-stem { fill: none; stroke: currentColor; stroke-width: 0.5; stroke-linecap: round; }
+.leaves { animation: frond 5.5s ease-in-out infinite; transform-origin: 0 0; }
+
+@keyframes tail { from { transform: skewY(-12deg) scaleX(0.92); } to { transform: skewY(12deg) scaleX(1); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--wl)); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(5px) rotate(1.5deg); } }
+@keyframes frond { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes fly { from { transform: translateX(-60px); } to { transform: translateX(2860px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+@keyframes swim { from { transform: translateX(-80px); } to { transform: translateX(2880px); } }
+@keyframes beacon { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes leap {
+  0%, 60% { transform: translate(0, 30px) rotate(-60deg); opacity: 0; }
+  64% { opacity: 1; }
+  73% { transform: translate(30px, -45px) rotate(0deg); }
+  82% { transform: translate(60px, 10px) rotate(60deg); opacity: 1; }
+  86%, 100% { transform: translate(66px, 36px) rotate(70deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water, .boat, .fish, .f-leap, .crown, .leaves, .bird, .bird path, .beacon, .fish .tail { animation: none; }
+}
+
+/* The card floats over the lagoon, so give it a solid enough body */
+.card { background: linear-gradient(180deg, rgb(21 48 28 / 0.82), rgb(21 48 28 / 0.68)); }
+
+/* Large monitors: scale the whole interface with the screen so the content
+   is not a small island in the middle of a 2K or 4K display. */
+@media (min-width: 1600px) {
+  html { font-size: max(16px, min(1.12vw, 2vh, 26px)); }
+  :root { --wrap: 74rem; }
+  .logo { height: 3.1rem; }
+  .topbar-inner { padding-block: 0.9rem; }
 }
