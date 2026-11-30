@@ -73,8 +73,7 @@ export default function Opening() {
             </h1>
             <button className="invite-button" onClick={open} autoFocus>
               <span className="ripple" />
-              Touch to open
-              <small lang="ta">திறக்க தொடவும்</small>
+              Launch
             </button>
           </div>
 
