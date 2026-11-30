@@ -18,8 +18,8 @@ const rand = (i: number, k: number) => {
 
 const PIECES = Array.from({ length: 70 }, (_, i) => ({
   left: rand(i, 1) * 100,
-  delay: rand(i, 2) * 1.4,
-  duration: 3.2 + rand(i, 3) * 2.6,
+  delay: rand(i, 2) * 2.4,
+  duration: 4.2 + rand(i, 3) * 3,
   drift: (rand(i, 4) - 0.5) * 40,
   spin: (rand(i, 5) - 0.5) * 1440,
   size: 14 + rand(i, 6) * 22,
@@ -119,7 +119,7 @@ export default function Opening() {
   const open = useCallback(() => {
     setStage((s) => {
       if (s !== 'closed') return s
-      window.setTimeout(() => setStage('open'), 6000)
+      window.setTimeout(() => setStage('open'), 9500)
       return 'opening'
     })
   }, [])
@@ -180,7 +180,7 @@ export default function Opening() {
                     left: `${p.left}%`,
                     width: p.size,
                     height: p.kind === 'fleck' ? p.size / 3 : p.size,
-                    animationDelay: `${0.5 + p.delay}s`,
+                    animationDelay: `${0.8 + p.delay}s`,
                     animationDuration: `${p.duration}s`,
                     ['--drift' as string]: `${p.drift}vw`,
                     ['--spin' as string]: `${p.spin}deg`,
