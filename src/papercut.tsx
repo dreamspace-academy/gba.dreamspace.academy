@@ -18,18 +18,6 @@ function smooth(points: Pt[], closed: boolean): string {
   return closed ? d + 'Z' : d
 }
 
-// A panel filling from the left (or top) edge up to a wavy cut line, in a 0..100 box.
-function wavePanel(edge: number, amp: number, phase: number, horizontal: boolean): string {
-  const pts: Pt[] = []
-  for (let i = 0; i <= 6; i++) {
-    const t = (i / 6) * 100
-    const w = edge + amp * Math.sin(phase + i * 1.15) + amp * 0.35 * Math.sin(phase * 1.7 + i * 2.3)
-    pts.push(horizontal ? [t, w] : [w, t])
-  }
-  const curve = smooth(pts, false)
-  return horizontal ? `${curve} L100,0 L0,0 Z` : `${curve} L0,100 L0,0 Z`
-}
-
 // An organic closed blob around (50,50).
 function blob(radius: number, seed: number): string {
   const pts: Pt[] = []
@@ -42,27 +30,67 @@ function blob(radius: number, seed: number): string {
   return smooth(pts, true)
 }
 
-const LAYERS = [
-  { cls: 'p-khaki', edge: 61, amp: 5.5, phase: 0.6 },
-  { cls: 'p-olive', edge: 56.5, amp: 5.5, phase: 1.1 },
-  { cls: 'p-sage', edge: 52, amp: 5, phase: 1.7 },
-  { cls: 'p-green', edge: 48, amp: 4.5, phase: 2.2 },
-  { cls: 'p-forest', edge: 44.5, amp: 3.2, phase: 2.8 },
+// Paper ramp, top sheet (darkest) to the base paper. Each sheet is shaded from a
+// darker left (under the sheet above it) to a lighter cut edge.
+const SHEETS = [
+  { id: 's5', edge: 905, amp: 60, phase: 0.6, from: '#439d5a', to: '#48a860' },
+  { id: 's4', edge: 835, amp: 64, phase: 1.2, from: '#367d47', to: '#3a884e' },
+  { id: 's3', edge: 765, amp: 58, phase: 1.9, from: '#296037', to: '#2e6b3d' },
+  { id: 's2', edge: 700, amp: 52, phase: 2.5, from: '#1f4729', to: '#23522f' },
+  { id: 's1', edge: 640, amp: 40, phase: 3.1, from: '#15301c', to: '#183921' },
 ]
+
+function sheetEdge(edge: number, amp: number, phase: number, horizontal: boolean, len: number): Pt[] {
+  const pts: Pt[] = []
+  for (let i = 0; i <= 6; i++) {
+    const t = (i / 6) * len
+    const w = edge + amp * Math.sin(phase + i * 1.15) + amp * 0.35 * Math.sin(phase * 1.7 + i * 2.3)
+    pts.push(horizontal ? [t, w] : [w, t])
+  }
+  return pts
+}
+
+function Sheets({ horizontal }: { horizontal: boolean }) {
+  const W = horizontal ? 900 : 1440
+  const H = horizontal ? 420 : 900
+  return (
+    <svg
+      className={`sheets ${horizontal ? 'is-horizontal' : 'is-vertical'}`}
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio={horizontal ? 'xMidYMin slice' : 'xMinYMid slice'}
+    >
+      <defs>
+        <filter id={`cast-${horizontal ? 'h' : 'v'}`} x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx={horizontal ? 0 : 14} dy={horizontal ? 14 : 6} stdDeviation="16" floodColor="#03170c" floodOpacity="0.5" />
+        </filter>
+        {SHEETS.map((sh) => (
+          <linearGradient key={sh.id} id={`${sh.id}-${horizontal ? 'h' : 'v'}`} x1="0" y1="0" x2={horizontal ? 0 : 1} y2={horizontal ? 1 : 0}>
+            <stop offset="0.55" stopColor={sh.from} />
+            <stop offset="1" stopColor={sh.to} />
+          </linearGradient>
+        ))}
+      </defs>
+      {SHEETS.map((sh, i) => {
+        const edge = horizontal ? 70 + (SHEETS.length - 1 - i) * 62 : sh.edge
+        const pts = sheetEdge(edge, horizontal ? sh.amp * 0.55 : sh.amp, sh.phase, horizontal, horizontal ? W : H)
+        const curve = smooth(pts, false)
+        const d = horizontal ? `${curve} L${W},0 L0,0 Z` : `${curve} L0,${H} L0,0 Z`
+        return (
+          <g key={sh.id}>
+            <path d={d} fill={`url(#${sh.id}-${horizontal ? 'h' : 'v'})`} filter={`url(#cast-${horizontal ? 'h' : 'v'})`} />
+            <path d={curve} className="sheet-edge" />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
 
 export function PaperLayers() {
   return (
     <div className="paper-layers" aria-hidden="true">
-      {LAYERS.map((l) => (
-        <svg key={l.cls} className={`paper ${l.cls} is-vertical`} viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d={wavePanel(l.edge, l.amp, l.phase, false)} />
-        </svg>
-      ))}
-      {LAYERS.map((l, i) => (
-        <svg key={l.cls + '-h'} className={`paper ${l.cls} is-horizontal`} viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d={wavePanel(80 - i * 13.5, l.amp * 1.4, l.phase, true)} />
-        </svg>
-      ))}
+      <Sheets horizontal={false} />
+      <Sheets horizontal />
     </div>
   )
 }
@@ -89,11 +117,13 @@ export function Sprig({ className, leaves = 5 }: { className?: string; leaves?: 
   )
 }
 
+// The portal is a hole cut through stacked sheets: each ring is a sheet whose edge
+// casts an inner shadow onto the deeper, darker sheet below it.
 const RINGS = [
-  { cls: 'p-khaki', r: 47, seed: 0.3 },
-  { cls: 'p-olive', r: 43, seed: 1.4 },
-  { cls: 'p-sage', r: 39, seed: 2.6 },
-  { cls: 'p-green', r: 35, seed: 3.5 },
+  { id: 'r1', r: 47, seed: 0.3, from: '#69bf7e', to: '#5bb972' },
+  { id: 'r2', r: 43, seed: 1.4, from: '#4db266', to: '#46a45e' },
+  { id: 'r3', r: 39, seed: 2.6, from: '#3f9254', to: '#39844b' },
+  { id: 'r4', r: 35, seed: 3.5, from: '#317241', to: '#2b6439' },
 ]
 const WINDOW = blob(31, 4.4)
 
@@ -222,20 +252,74 @@ function Fish({ cls, y, s = 1, flip = false }: { cls: string; y: number; s?: num
   )
 }
 
+
+// Puffy paper-cut tree: a trunk under a cluster of overlapping circles.
+function Tree({ x, base, h, r }: { x: number; base: number; h: number; r: number }) {
+  const cy = base - h
+  return (
+    <g>
+      <path className="tree-trunk" d={`M${x - r * 0.12},${base} L${x - r * 0.06},${cy} L${x + r * 0.06},${cy} L${x + r * 0.12},${base} Z`} />
+      <circle cx={x} cy={cy - r * 0.35} r={r * 0.62} />
+      <circle cx={x - r * 0.55} cy={cy + r * 0.05} r={r * 0.5} />
+      <circle cx={x + r * 0.55} cy={cy + r * 0.02} r={r * 0.52} />
+      <circle cx={x - r * 0.2} cy={cy + r * 0.25} r={r * 0.45} />
+      <circle cx={x + r * 0.25} cy={cy + r * 0.28} r={r * 0.42} />
+    </g>
+  )
+}
+
+const BACK_TREES = [
+  [12, 60, 5, 5], [19, 60, 6.5, 6], [27, 60, 4.5, 4.2], [41, 60, 5.5, 5], [48, 60, 4, 3.8],
+  [57, 60, 6, 5.5], [73, 60, 5, 4.6], [81, 60, 7, 6.2], [89, 60, 5, 4.8],
+]
+const MID_TREES = [[15, 61, 3.4, 3.6], [24, 61, 2.6, 2.8], [45, 61, 3, 3], [55, 61, 2.4, 2.6], [77, 61, 3.2, 3.4], [86, 61, 2.6, 2.8]]
+
+// A sprig of long lanceolate leaves, for framing the window and for ground plants.
+const LONG_LEAF = 'M0,0 C3,-1.9 9,-2 14,0 C9,2 3,1.9 0,0 Z'
+function LeafCluster({ x, y, rot, s = 1, cls }: { x: number; y: number; rot: number; s?: number; cls: string }) {
+  const leaves = []
+  for (let i = 0; i < 7; i++) {
+    const t = i / 6
+    const px = t * 16
+    const py = -Math.sin(t * 1.4) * 2.5
+    const side = i % 2 === 0 ? -1 : 1
+    const ang = side * (38 - t * 14)
+    const sc = 0.55 + (1 - Math.abs(t - 0.45)) * 0.45
+    leaves.push(<path key={i} d={LONG_LEAF} transform={`translate(${px},${py}) rotate(${ang}) scale(${sc})`} />)
+  }
+  return (
+    <g className={`cluster ${cls}`} transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
+      <g className="cluster-sway">
+        <path className="cluster-stem" d="M0,0 Q8,-3 17,-2.4" />
+        {leaves}
+        <path d={LONG_LEAF} transform="translate(16.5,-2.4) rotate(-6) scale(0.8)" />
+      </g>
+    </g>
+  )
+}
+
 export function Scene() {
   return (
     <svg className="scene" viewBox="0 0 100 100" role="img" aria-label="Paper-cut Batticaloa: the Kallady bridge, the lighthouse, the clock tower and palmyra palms by the lagoon">
       <defs>
         <clipPath id="window"><path d={WINDOW} /></clipPath>
+        <filter id="window-hole" x="-30%" y="-30%" width="160%" height="160%">
+          <feFlood floodColor="#03170c" floodOpacity="0.7" result="c" />
+          <feComposite in="c" in2="SourceAlpha" operator="out" result="outside" />
+          <feGaussianBlur in="outside" stdDeviation="2.4" result="blur" />
+          <feOffset in="blur" dx="1" dy="2" result="shift" />
+          <feComposite in="shift" in2="SourceAlpha" operator="in" result="inner" />
+          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
+        </filter>
         <filter id="paper" x="-20%" y="-20%" width="140%" height="160%">
           <feDropShadow dx="0.3" dy="0.7" stdDeviation="0.6" floodColor="#072519" floodOpacity="0.35" />
         </filter>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#eef4e2" />
-          <stop offset="1" stopColor="#d3e2b4" />
+          <stop offset="0" stopColor="#cdead4" />
+          <stop offset="1" stopColor="#a2d7af" />
         </linearGradient>
       </defs>
-      <g clipPath="url(#window)">
+      <g filter="url(#window-hole)"><g clipPath="url(#window)">
         <rect width="100" height="100" fill="url(#sky)" />
         <g transform="translate(50 54) scale(0.8) translate(-50 -50)">
         <circle className="sun" cx={52} cy={50} r={10} />
@@ -244,7 +328,12 @@ export function Scene() {
           <path d="M45,30 q0.9,-0.8 1.8,0 q0.9,-0.8 1.8,0" />
           <path d="M49,34.5 q0.8,-0.7 1.6,0 q0.8,-0.7 1.6,0" />
         </g>
-        <path className="hills" filter="url(#paper)" d="M10,62 Q20,55.5 30,58.5 T52,57.5 T72,58 T92,56.5 V70 H10 Z" />
+        <g className="trees-back" filter="url(#paper)">
+          {BACK_TREES.map(([x, b, h, r]) => <Tree key={x} x={x} base={b} h={h} r={r} />)}
+        </g>
+        <g className="trees-mid" filter="url(#paper)">
+          {MID_TREES.map(([x, b, h, r]) => <Tree key={x} x={x} base={b} h={h} r={r} />)}
+        </g>
         <Lighthouse />
         <ClockTower />
         <Bridge />
@@ -273,9 +362,23 @@ export function Scene() {
           <Palm x={82} base={88} top={45} lean={-2.2} scale={0.9} />
           <Palm x={74} base={90} top={53} lean={-1} scale={0.7} />
         </g>
+        <g filter="url(#paper)">
+          <LeafCluster x={14} y={92} rot={-70} s={0.75} cls="c-ground" />
+          <LeafCluster x={17} y={93} rot={-110} s={0.6} cls="c-ground c-alt" />
+          <LeafCluster x={88} y={92} rot={-112} s={0.75} cls="c-ground" />
+          <LeafCluster x={85} y={93} rot={-72} s={0.55} cls="c-ground c-alt" />
+        </g>
         </g>
       </g>
-      <path className="window-edge" d={WINDOW} />
+      </g>
+      <g className="frame-leaves" filter="url(#paper)">
+        <LeafCluster x={13} y={36} rot={-62} s={1.05} cls="c-frame" />
+        <LeafCluster x={19} y={22} rot={-18} s={0.85} cls="c-frame c-alt" />
+        <LeafCluster x={88} y={30} rot={-128} s={1} cls="c-frame" />
+        <LeafCluster x={80} y={17} rot={-160} s={0.8} cls="c-frame c-alt" />
+        <LeafCluster x={18} y={80} rot={-35} s={0.9} cls="c-frame c-alt" />
+        <LeafCluster x={84} y={83} rot={-150} s={0.95} cls="c-frame" />
+      </g>
     </svg>
   )
 }
@@ -283,11 +386,27 @@ export function Scene() {
 export function Portal() {
   return (
     <div className="portal">
-      {RINGS.map((r) => (
-        <svg key={r.cls} className={`ring ${r.cls}`} viewBox="0 0 100 100" aria-hidden="true">
-          <path d={blob(r.r, r.seed)} />
-        </svg>
-      ))}
+      <svg className="rings" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <filter id="hole" x="-30%" y="-30%" width="160%" height="160%">
+            <feFlood floodColor="#03170c" floodOpacity="0.6" result="c" />
+            <feComposite in="c" in2="SourceAlpha" operator="out" result="outside" />
+            <feGaussianBlur in="outside" stdDeviation="1.8" result="blur" />
+            <feOffset in="blur" dx="0.8" dy="1.6" result="shift" />
+            <feComposite in="shift" in2="SourceAlpha" operator="in" result="inner" />
+            <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
+          </filter>
+          {RINGS.map((r) => (
+            <radialGradient key={r.id} id={r.id} cx="0.42" cy="0.38" r="0.7">
+              <stop offset="0.5" stopColor={r.from} />
+              <stop offset="1" stopColor={r.to} />
+            </radialGradient>
+          ))}
+        </defs>
+        {RINGS.map((r) => (
+          <path key={r.id} d={blob(r.r, r.seed)} fill={`url(#${r.id})`} filter="url(#hole)" />
+        ))}
+      </svg>
       <Scene />
     </div>
   )
