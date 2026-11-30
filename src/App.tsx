@@ -57,12 +57,14 @@ export default function App() {
     <div className="page">
       <header className="topbar">
         <div className="topbar-inner">
-          <img src={dsaLogo} alt="DreamSpace Academy" className="logo" />
-          <img src={bmcLogo} alt="Batticaloa Municipal Council" className="logo" />
+          <img src={dsaLogo} alt="DreamSpace Academy" className="logo" width={141} height={50} />
+          <img src={bmcLogo} alt="Batticaloa Municipal Council" className="logo" width={202} height={50} />
           <img
             src={chamberLogo}
             alt="Batticaloa District Chamber of Commerce, Industry and Agriculture"
             className="logo"
+            width={147}
+            height={50}
           />
         </div>
       </header>
@@ -112,7 +114,7 @@ export default function App() {
             <p className="card-label">Application deadline</p>
             <p className="card-date">31 December 2026</p>
 
-            {t.open ? (
+            {import.meta.env.SSR ? null : t.open ? (
               <div className="countdown" role="timer" aria-live="off">
                 {[
                   ['Days', t.days],
