@@ -22,8 +22,8 @@
   --glass: rgb(241 228 179 / 0.06);
 
   --roof: #9a4a33;
-  /* Height of the paper lagoon band: the drawing is 4:1, so 25vw shows it whole */
-  --band: clamp(200px, 25vw, 440px);
+  /* Height of the paper lagoon band: the drawing is 1600 by 440, so 27.5vw shows it whole */
+  --band: clamp(210px, 27.5vw, 480px);
   --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 18px;
   --wrap: 1180px;
@@ -84,7 +84,7 @@ body {
   max-width: var(--wrap);
   width: 100%;
   margin: 0 auto;
-  padding: clamp(28px, 4.5vw, 64px) clamp(20px, 4vw, 40px) calc(var(--band) * 0.92);
+  padding: clamp(28px, 4.5vw, 64px) clamp(20px, 4vw, 40px) calc(var(--band) + 8px);
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);

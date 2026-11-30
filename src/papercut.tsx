@@ -22,7 +22,7 @@ function smooth(points: Pt[]): string {
 const W = 1600
 const H = 600
 // The sky above this line is left to the page background.
-const TOP = 200
+const TOP = 160
 
 // Ramp, back to front (hue 135, saturation 40%).
 const TONE = {
@@ -242,8 +242,8 @@ export function Landscape() {
         {FAR_TREES.map(([x, h, r]) => <Tree key={x} x={x} base={396} h={h} r={r} />)}
       </g>
       <g className="landmarks" filter="url(#cast-soft)">
-        <g transform="translate(480 400) scale(0.7) translate(-480 -400)"><Lighthouse x={480} base={400} /></g>
-        <g transform="translate(1125 400) scale(0.72) translate(-1125 -400)"><ClockTower x={1125} base={400} /></g>
+        <g transform="translate(480 400) scale(0.88) translate(-480 -400)"><Lighthouse x={480} base={400} /></g>
+        <g transform="translate(1125 400) scale(0.64) translate(-1125 -400)"><ClockTower x={1125} base={400} /></g>
         <Bridge x0={540} x1={1060} deck={388} rise={26} spans={4} />
       </g>
 
