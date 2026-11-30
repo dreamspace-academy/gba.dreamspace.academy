@@ -1,16 +1,275 @@
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/800.css';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/600.css';
+
+/* Theme tokens, taken from the Green Business Awards 2027 poster. */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1a1a1a;
-  background: #ffffff;
+  --green-900: #064a06;
+  --green-800: #0b5d0b;
+  --green-600: #1f7a1f;
+  --green-100: #e6f2e2;
+  --sky-100: #e8f3fb;
+  --white: #ffffff;
+  --ink: #12320f;
+  --accent: #f7c948;
+
+  --font: 'Poppins', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-ta: 'Noto Sans Tamil', 'Poppins', system-ui, sans-serif;
+  --radius: 4px;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
 
-.placeholder {
+html, body { margin: 0; }
+
+body {
+  font-family: var(--font);
+  color: var(--green-900);
+  background:
+    radial-gradient(ellipse at 15% 0%, var(--white) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, var(--green-100) 0%, transparent 60%),
+    linear-gradient(180deg, var(--sky-100) 0%, var(--white) 45%, var(--green-100) 100%);
+  min-height: 100vh;
+}
+
+[lang='ta'] { font-family: var(--font-ta); }
+
+.page {
   min-height: 100vh;
   display: grid;
-  place-content: center;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.poster {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+/* Logos */
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.logo {
+  height: clamp(44px, 7vw, 72px);
+  width: auto;
+  max-width: 100%;
+}
+
+/* Title */
+.title {
+  margin: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.6rem, 10vw, 7rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.year {
+  display: inline-block;
+  border-bottom: 0.09em solid var(--green-900);
+  padding-bottom: 0.04em;
+}
+
+.tagline {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+  line-height: 1.3;
+  max-width: 34ch;
+}
+
+/* Green banners */
+.banners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--green-900);
+  color: var(--white);
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+}
+
+.banner p {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.banner-label {
+  display: block;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.icon {
+  flex: none;
+  width: clamp(2.5rem, 5vw, 3.5rem);
+  height: auto;
+}
+
+.invite {
+  margin: 0;
   text-align: center;
-  padding: 2rem;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 60ch;
+  align-self: center;
+}
+
+/* Call to action */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.apply {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1rem 3rem;
+  border-radius: 999px;
+  background: var(--green-800);
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgb(6 74 6 / 0.3);
+  animation: throb 1.6s ease-in-out infinite;
+  transition: background 0.2s;
+}
+
+.apply::before,
+.apply::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid var(--green-600);
+  animation: ring 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.apply::after { animation-delay: 0.8s; }
+
+.apply:hover,
+.apply:focus-visible { background: var(--green-600); }
+
+.apply:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.apply-ta {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 0.5em;
+}
+
+@keyframes throb {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.35, 1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apply, .apply::before, .apply::after { animation: none; }
+}
+
+.countdown {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.closed {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.criteria {
+  color: var(--green-800);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.criteria:hover { color: var(--green-600); }
+
+/* Key facts */
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.facts li {
+  background: rgb(255 255 255 / 0.75);
+  border-left: 4px solid var(--green-800);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.facts span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+  color: var(--ink);
+}
+
+.credits p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .logos { justify-content: center; }
+  .title, .tagline { text-align: center; align-self: center; }
+  .title { align-items: center; }
 }
