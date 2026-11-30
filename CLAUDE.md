@@ -14,11 +14,21 @@ no backend. Hosted on GitHub Pages from this public repository
 npm install          # once
 npm run dev          # http://localhost:5173
 npm run lint         # oxlint
-npm run build        # tsc -b && vite build -> dist/
+npm run build        # tsc, vite build, SSR build, then scripts/prerender.mjs -> dist/
 npm run preview      # serve dist/ to check the production build
 ```
 
 Run `npm run lint` and `npm run build` before every commit; CI runs the same.
+
+## SEO
+
+`npm run build` prerenders the page into `dist/index.html` (`src/entry-server.tsx` +
+`scripts/prerender.mjs`), so crawlers and WhatsApp/Facebook previews see real
+content. Keep the `<!--app-html-->` placeholder in `index.html`. Anything that
+depends on the current time renders on the client only (`import.meta.env.SSR`).
+Meta tags, Open Graph and JSON-LD live in `index.html`; `public/robots.txt` and
+`public/sitemap.xml` (bump `lastmod` when content changes). Icons are the
+DreamSpace Academy mark.
 
 ## Deploy
 
@@ -29,7 +39,9 @@ DNS and Cloudflare notes are in the header of `deploy.yml`.
 
 ## Design
 
-The design concept, colours and typography are supplied by the client. Keep
+Palette (`docs/palette.png`): paper-cut art is greens only (Forest #0B362A,
+Poster Green #064A06, Leaf #3D7A3A, Olive #94AC64, Mint #B7CB8A, Pale #D3E2B4);
+Butter #F1E4B3 is the accent for "2027" and the Apply button only. Type is Poppins. Keep
 every colour, font and spacing value as a CSS custom property in
 `src/index.css` (`:root`), and reference the variables, never raw literals in
 components, so a palette change is a one-file edit.
