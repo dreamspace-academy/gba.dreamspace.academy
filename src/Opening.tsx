@@ -46,12 +46,15 @@ function Drape({ side }: { side: 'left' | 'right' }) {
 // Swag valance: overlapping scooped festoons across the top of the stage, each
 // built from nested folds (largest first, smaller ones laid over it) so every
 // fold shows as a shaded crescent. The centre swag is larger and sits in front.
+// Swags repeat past both sides of the 1600-wide drawing; the svg lets them
+// overflow, so any screen wider than the drawing still has swags to its edges.
 const SWAGS = [
-  { x: -60, w: 540, d: 175, z: 0 },
-  { x: 1660, w: 540, d: 175, z: 0 },
-  { x: 330, w: 640, d: 205, z: 1 },
-  { x: 1270, w: 640, d: 205, z: 1 },
-  { x: 800, w: 780, d: 250, z: 2 },
+  ...[-1160, -500, 2100, 2760].map((x) => ({ x, w: 760, d: 215, z: 0 })),
+  { x: -60, w: 640, d: 205, z: 1 },
+  { x: 1660, w: 640, d: 205, z: 1 },
+  { x: 330, w: 680, d: 225, z: 2 },
+  { x: 1270, w: 680, d: 225, z: 2 },
+  { x: 800, w: 800, d: 260, z: 3 },
 ]
 const SWAG_FOLDS = 6
 
@@ -61,9 +64,19 @@ function swagPath(x: number, w: number, depth: number, lip: number) {
 }
 
 function Valance() {
+  // Landscape: fit the whole drawing (meet) so wide screens never slice the swag
+  // bottoms. Portrait: scale to the valance height (slice) so phones get full-size
+  // swags; the sides overflow, and the bottom can never be cut because height rules.
+  const [portrait, setPortrait] = useState(() => window.matchMedia('(orientation: portrait)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(orientation: portrait)')
+    const on = () => setPortrait(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   const ordered = [...SWAGS].sort((a, b) => a.z - b.z)
   return (
-    <svg className="valance" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <svg className="valance" viewBox="0 0 1600 300" preserveAspectRatio={portrait ? 'xMidYMin slice' : 'xMidYMin meet'} aria-hidden="true">
       <defs>
         <linearGradient id="swag-fold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0b1d12" />
@@ -75,7 +88,7 @@ function Valance() {
           <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor="#020a05" floodOpacity="0.6" />
         </filter>
       </defs>
-      <rect x="-100" y="-10" width="1800" height="36" fill="#0b1d12" />
+      <rect x="-2000" y="-10" width="5600" height="36" fill="#0b1d12" />
       {ordered.map((sw) => (
         <g key={sw.x} filter="url(#swag-shadow)">
           {Array.from({ length: SWAG_FOLDS }, (_, j) => {

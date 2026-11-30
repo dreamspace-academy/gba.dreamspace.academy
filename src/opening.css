@@ -28,12 +28,12 @@
 
 /* One fold of velvet: a rounded tube, lit from the front, darker at the top and floor */
 .fold-cloth {
-  position: absolute; inset: 0 0 -1.5vh 0; transform-origin: 50% 0;
+  position: absolute; inset: 0 0 6px 0; transform-origin: 50% 0;
   background:
     linear-gradient(180deg, rgb(0 0 0 / .45), transparent 16%, transparent 78%, rgb(0 0 0 / .5)),
     linear-gradient(90deg, #08180e 0%, #173a22 18%, #2f6e3f 42%, #4f9a5f 50%, #2f6e3f 58%, #173a22 82%, #08180e 100%);
-  border-bottom-left-radius: 40% 2vh; border-bottom-right-radius: 40% 2vh;
-  box-shadow: inset 0 -28px 0 -22px #c9b46e;   /* gold hem */
+  border-bottom-left-radius: 45% 14px; border-bottom-right-radius: 45% 14px;
+  box-shadow: inset 0 -10px 0 -4px #c9b46e, 0 6px 8px -2px rgb(0 0 0 / .55);   /* gold hem resting on the floor */
 }
 .fold:nth-child(odd) .fold-cloth { filter: brightness(.9); }
 .fold:nth-child(3n) .fold-cloth { filter: brightness(1.06); }
@@ -64,7 +64,10 @@
 
 /* Swag valance across the top; it rises out of view once the curtains are drawn */
 .valance {
-  position: absolute; left: 0; top: 0; width: 100%; height: clamp(150px, 26vh, 300px); z-index: 2;
+  /* meet: the whole swag depth always shows; height follows the screen's
+     shorter side so ultrawide and portrait screens both get a full valance */
+  position: absolute; left: 0; top: 0; width: 100%; z-index: 2; overflow: visible;
+  height: clamp(110px, min(18.75vw, 30vh), 360px);
   transition: transform 1.8s cubic-bezier(.65,0,.25,1) 2.4s;
 }
 .is-opening .valance { transform: translateY(-105%); }
@@ -81,6 +84,9 @@
   transition: opacity 1.6s ease .3s;
 }
 .is-opening .beams { opacity: 0; }
+@media (orientation: portrait) {
+  .valance { height: clamp(110px, 34vw, 260px); }
+}
 @keyframes beams { 50% { opacity: .65; } }
 
 /* The invitation card in the middle */
