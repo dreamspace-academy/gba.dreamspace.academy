@@ -29,8 +29,9 @@ DNS and Cloudflare notes are in the header of `deploy.yml`.
 
 ## Design
 
-Palette (`docs/palette.png`): Poster Green #064A06, Forest #0B362A, Butter
-#F1E4B3, Khaki #C4BD94, Olive #94AC64; type is Poppins. Keep
+Palette (`docs/palette.png`): paper-cut art is greens only (Forest #0B362A,
+Poster Green #064A06, Leaf #3D7A3A, Olive #94AC64, Mint #B7CB8A, Pale #D3E2B4);
+Butter #F1E4B3 is the accent for "2027" and the Apply button only. Type is Poppins. Keep
 every colour, font and spacing value as a CSS custom property in
 `src/index.css` (`:root`), and reference the variables, never raw literals in
 components, so a palette change is a one-file edit.

@@ -231,8 +231,8 @@ export function Scene() {
           <feDropShadow dx="0.3" dy="0.7" stdDeviation="0.6" floodColor="#072519" floodOpacity="0.35" />
         </filter>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f8efcf" />
-          <stop offset="1" stopColor="#f1e4b3" />
+          <stop offset="0" stopColor="#eef4e2" />
+          <stop offset="1" stopColor="#d3e2b4" />
         </linearGradient>
       </defs>
       <g clipPath="url(#window)">
@@ -252,9 +252,21 @@ export function Scene() {
         <Boat />
         <g className="water w-mid" filter="url(#paper)"><path d={waterPath(70.5, 1.2, 15)} /></g>
         <g className="water w-front" filter="url(#paper)"><path d={waterPath(78, 1.5, 18)} /></g>
+        <g className="weeds">
+          <path className="weed" d="M30,85 C28,80 31,77 29,72 C31,75 32,80 31.5,85 Z" />
+          <path className="weed" d="M33,85 C34,81 31.5,78 33.5,74 C34.5,78 35,81 34.5,85 Z" />
+          <path className="weed" d="M66,85 C64,81 67,78 65,73 C67,76 68,81 67.5,85 Z" />
+          <path className="weed" d="M69,85 C70,82 68,79 70,75 C71,79 71.5,82 70.8,85 Z" />
+        </g>
+        <g className="bubbles">
+          <circle className="bubble" cx={38} cy={82} r={0.7} />
+          <circle className="bubble" cx={46} cy={84} r={0.5} />
+          <circle className="bubble" cx={61} cy={83} r={0.8} />
+          <circle className="bubble" cx={54} cy={85} r={0.45} />
+        </g>
         <Fish cls="f-1" y={81} />
-        <Fish cls="f-2" y={86} s={0.8} flip />
-        <Fish cls="f-3" y={91} s={1.1} />
+        <Fish cls="f-2" y={83.5} s={0.8} flip />
+        <Fish cls="f-3" y={86} s={1.1} />
         <g className="leaper"><Fish cls="f-leap" y={0} s={0.9} /></g>
         <g filter="url(#paper)">
           <Palm x={21} base={86} top={41} lean={2.5} />

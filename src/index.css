@@ -11,7 +11,13 @@
   --butter: #f1e4b3;     /* Butter, accent, Apply button, page paper */
   --khaki: #c4bd94;      /* Khaki, back paper layer, labels */
   --olive: #94ac64;      /* Olive, paper layer, icons, leaves */
-  --sage: #4f674a;       /* Sage, middle paper layer */
+  --sage: #4f674a;       /* Sage */
+
+  /* Paper-cut greens: back (light) to front (dark) is mint, olive, leaf, green, forest */
+  --leaf: #3d7a3a;
+  --mint: #b7cb8a;
+  --pale: #d3e2b4;       /* the paper the layers sit on */
+  --mist: #eef4e2;
 
   --forest-deep: #072519;
   --butter-light: #f8efcf;
@@ -32,7 +38,7 @@ html, body { margin: 0; }
 body {
   font-family: var(--font);
   color: var(--cream);
-  background: var(--butter);
+  background: var(--pale);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -46,7 +52,7 @@ body {
 .topbar {
   position: relative;
   z-index: 5;
-  background: var(--cream);
+  background: var(--mist);
   box-shadow: 0 6px 18px -8px var(--shadow);
 }
 
@@ -63,12 +69,12 @@ body {
 
 .logo { height: clamp(34px, 4.2vw, 50px); width: auto; }
 
-/* Hero: butter paper with cut layers stacked over it */
+/* Hero: pale green paper with cut layers stacked over it */
 .hero {
   position: relative;
   flex: 1;
   overflow: hidden;
-  background: var(--butter);
+  background: var(--pale);
   display: flex;
   min-height: 640px;
 }
@@ -76,9 +82,9 @@ body {
 /* Paper colours, shared by the edge layers, the portal rings and the sprigs */
 .p-forest { fill: var(--forest); color: var(--forest); }
 .p-green  { fill: var(--green); color: var(--green); }
-.p-sage   { fill: var(--sage); color: var(--sage); }
+.p-sage   { fill: var(--leaf); color: var(--leaf); }
 .p-olive  { fill: var(--olive); color: var(--olive); }
-.p-khaki  { fill: var(--khaki); color: var(--khaki); }
+.p-khaki  { fill: var(--mint); color: var(--mint); }
 
 .paper-layers {
   position: absolute;
@@ -104,8 +110,8 @@ body {
 .edge-sprig { width: clamp(120px, 13vw, 190px); z-index: 1; }
 .edge-sprig { transform-origin: 0% 65%; animation: sway 5s ease-in-out infinite; }
 .es-1 { left: 41%; top: 4%; --r: 68deg; color: var(--olive); }
-.es-2 { left: 47%; bottom: 6%; --r: 122deg; color: var(--khaki); animation-delay: -1.8s; animation-duration: 6s; }
-.es-3 { left: 50%; top: 46%; --r: 100deg; color: var(--butter); width: clamp(90px, 9vw, 140px); animation-delay: -3s; }
+.es-2 { left: 47%; bottom: 6%; --r: 122deg; color: var(--mint); animation-delay: -1.8s; animation-duration: 6s; }
+.es-3 { left: 50%; top: 46%; --r: 100deg; color: var(--mist); width: clamp(90px, 9vw, 140px); animation-delay: -3s; }
 
 @keyframes sway {
   0%, 100% { transform: rotate(calc(var(--r) - 4deg)); }
@@ -315,27 +321,27 @@ body {
 .scene { overflow: visible; }
 .window-edge { fill: none; stroke: var(--forest); stroke-width: 0.6; opacity: 0.55; }
 
-.sun { fill: var(--butter-light); stroke: var(--khaki); stroke-width: 0.25; }
+.sun { fill: var(--mist); stroke: var(--mint); stroke-width: 0.25; }
 .hills { fill: var(--olive); }
 
 .lh-body { fill: var(--cream); }
-.lh-band { fill: var(--khaki); }
+.lh-band { fill: var(--mint); }
 .lh-gallery { fill: var(--forest); }
-.lh-lantern { fill: var(--sage); }
-.lh-light { fill: var(--butter-light); animation: beacon 3s ease-in-out infinite; }
+.lh-lantern { fill: var(--leaf); }
+.lh-light { fill: var(--mist); animation: beacon 3s ease-in-out infinite; }
 
 .ct-body { fill: var(--cream); }
-.ct-steps line { stroke: var(--khaki); stroke-width: 0.22; }
+.ct-steps line { stroke: var(--mint); stroke-width: 0.22; }
 .ct-face { fill: var(--white, #fff); stroke: var(--forest); stroke-width: 0.25; }
 .ct-hands { stroke: var(--forest); stroke-width: 0.25; stroke-linecap: round; }
 .ct-roof { fill: var(--roof); }
 .ct-finial { stroke: var(--forest); stroke-width: 0.35; }
 
-.bridge rect { fill: var(--sage); }
-.bridge path { stroke: var(--sage); }
+.bridge rect { fill: var(--leaf); }
+.bridge path { stroke: var(--leaf); }
 
 .water { animation: drift linear infinite; }
-.w-back  { fill: var(--sage); animation-duration: 14s; --wl: -12px; }
+.w-back  { fill: var(--leaf); animation-duration: 14s; --wl: -12px; }
 .w-mid   { fill: var(--green); animation-duration: 10s; --wl: -15px; animation-direction: reverse; }
 .w-front { fill: var(--forest); animation-duration: 8s; --wl: -18px; }
 
@@ -347,7 +353,7 @@ body {
 .boat { animation: bob 4s ease-in-out infinite; transform-origin: 50.4px 70px; }
 .boat-hull { fill: var(--forest); }
 .boat-mast { stroke: var(--forest); stroke-width: 0.35; }
-.boat-sail { fill: var(--cream); }
+.boat-sail { fill: var(--mist); }
 
 .trunk { fill: var(--forest); }
 .crown { fill: var(--forest); animation: frond 4.5s ease-in-out infinite; }
@@ -363,10 +369,10 @@ body {
 .f-1 { animation-duration: 16s; }
 .f-2 { animation-duration: 20s; animation-direction: reverse; animation-delay: -6s; }
 .f-3 { animation-duration: 13s; animation-delay: -9s; }
-.f-2 .fish-body { fill: var(--khaki); }
+.f-2 .fish-body { fill: var(--mint); }
 .leaper { transform: translate(60px, 79px); }
 .f-leap { animation: leap 7s ease-in-out infinite; transform-origin: 0 0; }
-.f-leap .fish-body { fill: var(--butter); }
+.f-leap .fish-body { fill: var(--mist); }
 
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
@@ -401,19 +407,38 @@ body {
   50% { opacity: 1; }
 }
 
+.weed { fill: var(--leaf); transform-box: fill-box; transform-origin: 50% 100%; animation: weed 3.6s ease-in-out infinite; }
+.weed:nth-of-type(2n) { animation-duration: 4.4s; animation-delay: -1.2s; fill: var(--olive); }
+.bubble { fill: none; stroke: var(--mist); stroke-width: 0.25; opacity: 0; animation: rise 6s ease-in infinite; }
+.bubble:nth-of-type(2) { animation-delay: -2s; }
+.bubble:nth-of-type(3) { animation-delay: -4s; }
+.bubble:nth-of-type(4) { animation-delay: -1s; animation-duration: 7s; }
+
+@keyframes weed {
+  0%, 100% { transform: skewX(-8deg); }
+  50% { transform: skewX(8deg); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .weed, .bubble,
   .edge-sprig, .water, .boat, .crown, .birds, .fish, .f-leap, .lh-light { animation: none; }
   .edge-sprig { transform: rotate(var(--r)); }
 }
 
-/* Facts, on the butter paper under the portal */
+/* Facts, on a paper card under the portal */
 .art .meta {
   position: relative;
   margin: 0;
   padding: 16px 18px;
   border: 0;
   border-radius: 16px;
-  background: var(--cream);
+  background: var(--mist);
   box-shadow: 0 14px 28px -14px var(--shadow);
   max-width: none;
   width: clamp(320px, 33vw, 480px);
@@ -424,7 +449,7 @@ body {
 .art .meta li { flex-direction: column; gap: 6px; }
 .art .meta-icon { color: var(--green); }
 .art .meta strong { color: var(--forest); font-size: 0.84rem; }
-.art .meta span { color: var(--sage); font-size: 0.76rem; }
+.art .meta span { color: var(--leaf); font-size: 0.76rem; }
 
 /* Credits */
 .credits {
