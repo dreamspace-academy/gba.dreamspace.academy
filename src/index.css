@@ -54,8 +54,8 @@ body {
 
 /* Logo bar: the partner logos are full colour, so they sit on white. */
 .topbar {
-  background: var(--white);
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  background: var(--butter);
+  border-bottom: 1px solid rgb(21 48 28 / 0.12);
 }
 
 .topbar-inner {
