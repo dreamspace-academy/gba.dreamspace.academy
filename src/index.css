@@ -2,6 +2,10 @@
 @import '@fontsource/poppins/500.css';
 @import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/500.css';
+@import '@fontsource/noto-sans-tamil/600.css';
+@import '@fontsource/noto-sans-tamil/700.css';
 
 /* Theme tokens: Poster Green kept, with the forest, butter, khaki, olive plate. */
 :root {
@@ -27,7 +31,7 @@
      sides (xMidYMax slice), so the band follows the screen height, not the width. */
   /* never shorter than width / 6.36 (the drawing's ratio), or the top gets sliced off */
   --band: max(15.8vw, clamp(13.125rem, min(27.5vw, 42vh), 40rem));
-  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Poppins', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 1.125rem;
   --wrap: 73.75rem;
 }
@@ -419,3 +423,25 @@ body {
   .logo { height: 3.1rem; }
   .topbar-inner { padding-block: 0.9rem; }
 }
+
+/* Language toggle in the logo bar */
+.lang-toggle {
+  flex: none; cursor: pointer;
+  padding: 0.45rem 1.1rem; border-radius: 999px;
+  border: 1.5px solid #15301c; background: transparent; color: #15301c;
+  font: 600 0.9rem var(--font);
+  transition: background 0.2s, color 0.2s;
+}
+.lang-toggle:hover, .lang-toggle:focus-visible { background: #15301c; color: var(--butter); }
+.lang-toggle:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; }
+
+/* Tamil script is taller and wider than Latin: give it room */
+.lang-ta .title { font-size: clamp(2rem, 4.1vw, 3.5rem); line-height: 1.22; letter-spacing: 0; }
+.lang-ta .tagline { line-height: 1.6; max-width: 46ch; font-size: clamp(1rem, 1.35vw, 1.12rem); }
+.lang-ta .lead { max-width: 54ch; }
+.lang-ta .lead { line-height: 1.85; }
+.lang-ta .btn-apply { font-size: 0.98rem; }
+.lang-ta .card-label, .lang-ta .unit-label { letter-spacing: 0; text-transform: none; }
+.lang-ta .unit-label { font-size: 0.75rem; }
+.lang-ta .meta strong { line-height: 1.45; }
+.lang-ta .credits { line-height: 1.8; }
