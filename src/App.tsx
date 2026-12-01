@@ -3,6 +3,7 @@ import dsaLogo from './assets/logos/dreamspace-academy.svg'
 import bmcLogo from './assets/logos/batticaloa-municipal-council.webp'
 import chamberLogo from './assets/logos/batticaloa-chamber-of-commerce.webp'
 import { Landscape } from './papercut'
+import { COPY, type Lang } from './i18n'
 
 const APPLY_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdDWGRM2FZ4IU4oDclbTAasUMIiraXJoNP2OPa2_IJhh8yy4Q/viewform'
@@ -52,11 +53,34 @@ const ICONS = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
 }
 
+// The visitor's language: ?lang=ta in the link wins, then their last choice.
+function initialLang(): Lang {
+  if (typeof window === 'undefined') return 'en'
+  const q = new URLSearchParams(window.location.search).get('lang')
+  if (q === 'ta' || q === 'en') return q
+  try {
+    return window.localStorage.getItem('gba-lang') === 'ta' ? 'ta' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
 export default function App() {
   const t = useCountdown()
+  const [lang, setLang] = useState<Lang>(initialLang)
+  const c = COPY[lang]
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    try {
+      window.localStorage.setItem('gba-lang', lang)
+    } catch {
+      /* storage blocked: the toggle still works for this visit */
+    }
+  }, [lang])
 
   return (
-    <div className="page">
+    <div className={`page lang-${lang}`}>
       <header className="topbar">
         <div className="topbar-inner">
           <img src={dsaLogo} alt="DreamSpace Academy" className="logo" width={141} height={50} />
@@ -68,6 +92,15 @@ export default function App() {
             width={147}
             height={50}
           />
+          <button
+          type="button"
+          className="lang-toggle"
+          onClick={() => setLang(lang === 'en' ? 'ta' : 'en')}
+          aria-label={c.toggleLabel}
+          lang={lang === 'en' ? 'ta' : 'en'}
+        >
+          {c.toggleTo}
+          </button>
         </div>
       </header>
 
@@ -78,36 +111,30 @@ export default function App() {
           <section className="copy">
             <p className="eyebrow">
               <Icon d={ICONS.pin} />
-              Batticaloa Municipal Council limits
+              {c.eyebrow}
             </p>
 
             <h1 className="title">
-              Green Business
+              {c.titleA}
               <br />
-              Awards <span className="year">2027</span>
+              {c.titleB} <span className="year">2027</span>
             </h1>
 
-            <p className="tagline">
-              Celebrating Businesses. Inspiring Sustainability. Building a Greener Future!
-            </p>
+            <p className="tagline">{c.tagline}</p>
 
-            <p className="lead">
-              We invite all eligible businesses to showcase their commitment to environmental
-              responsibility and sustainable business practices. Your business deserves to be
-              recognised!
-            </p>
+            <p className="lead">{c.lead}</p>
 
             <div className="actions">
               {t.open ? (
                 <a className="btn-apply" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                  Apply Now
+                  {c.apply}
                   <Icon d={ICONS.arrow} />
                 </a>
               ) : (
-                <span className="btn-apply is-closed">Applications closed</span>
+                <span className="btn-apply is-closed">{c.closed}</span>
               )}
               <div className="criteria">
-                <span className="criteria-label">Rules and eligibility criteria</span>
+                <span className="criteria-label">{c.criteria}</span>
                 <span className="criteria-links">
                   <a className="btn-ghost" href={CRITERIA_URL} target="_blank" rel="noopener noreferrer" hrefLang="en">
                     English
@@ -120,48 +147,43 @@ export default function App() {
             </div>
           </section>
 
-          <aside className="card" aria-label="Application deadline">
-            <p className="card-label">Application deadline</p>
-            <p className="card-date">31 December 2026</p>
+          <aside className="card" aria-label={c.deadlineLabel}>
+            <p className="card-label">{c.deadlineLabel}</p>
+            <p className="card-date">{c.deadline}</p>
 
             {import.meta.env.SSR ? null : t.open ? (
               <div className="countdown" role="timer" aria-live="off">
-                {[
-                  ['Days', t.days],
-                  ['Hours', t.hours],
-                  ['Mins', t.minutes],
-                  ['Secs', t.seconds],
-                ].map(([label, value]) => (
-                  <div className="unit" key={label}>
-                    <span className="unit-value">{label === 'Days' ? value : pad(value as number)}</span>
-                    <span className="unit-label">{label}</span>
+                {[t.days, t.hours, t.minutes, t.seconds].map((value, i) => (
+                  <div className="unit" key={i}>
+                    <span className="unit-value">{i === 0 ? value : pad(value)}</span>
+                    <span className="unit-label">{c.units[i]}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="card-closed">Applications are now closed. Thank you for your interest!</p>
+              <p className="card-closed">{c.closedNote}</p>
             )}
 
             <ul className="meta">
               <li>
                 <Icon d={ICONS.fee} />
                 <span>
-                  <strong>No application fee</strong>
-                  Open to every eligible business
+                  <strong>{c.feeTitle}</strong>
+                  {c.feeText}
                 </span>
               </li>
               <li>
                 <Icon d={ICONS.lang} />
                 <span>
-                  <strong>Apply in Tamil or English</strong>
-                  Fill in the application form in either language
+                  <strong>{c.langTitle}</strong>
+                  {c.langText}
                 </span>
               </li>
               <li>
                 <Icon d={ICONS.trophy} />
                 <span>
-                  <strong>Awards in February 2027</strong>
-                  Category winners receive LKR 25,000
+                  <strong>{c.awardTitle}</strong>
+                  {c.awardText}
                 </span>
               </li>
             </ul>
@@ -170,12 +192,7 @@ export default function App() {
 
       </main>
 
-      <footer className="credits">
-        Jointly initiated by the Batticaloa Municipal Council and DreamSpace Academy, in
-        collaboration with the Central Environmental Authority (CEA), the Industrial Development
-        Board (IDB) in Batticaloa, and the Batticaloa District Chamber of Commerce, Industry and
-        Agriculture, with support from Australian Volunteers in Sri Lanka.
-      </footer>
+      <footer className="credits">{c.credits}</footer>
     </div>
   )
 }
