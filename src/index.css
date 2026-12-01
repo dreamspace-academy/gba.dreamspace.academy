@@ -445,3 +445,7 @@ body {
 .lang-ta .unit-label { font-size: 0.75rem; }
 .lang-ta .meta strong { line-height: 1.45; }
 .lang-ta .credits { line-height: 1.8; }
+
+.logo-link { display: inline-flex; border-radius: 6px; transition: opacity 0.2s; }
+.logo-link:hover { opacity: 0.8; }
+.logo-link:focus-visible { outline: 2px solid #15301c; outline-offset: 4px; }
