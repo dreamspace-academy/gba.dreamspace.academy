@@ -449,3 +449,28 @@ body {
 .logo-link { display: inline-flex; border-radius: 6px; transition: opacity 0.2s; }
 .logo-link:hover { opacity: 0.8; }
 .logo-link:focus-visible { outline: 2px solid #15301c; outline-offset: 4px; }
+
+.lang-toggle { display: inline-flex; align-items: center; gap: 0.4rem; }
+.lang-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* Phones: logos on one row, the language switch in its own strip above them
+   so it does not read as another logo. */
+@media (max-width: 560px) {
+  .topbar-inner {
+    position: relative;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 3rem;
+    padding-bottom: 0.75rem;
+  }
+  .topbar-inner::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 2.35rem;
+    border-top: 1px solid rgb(21 48 28 / 0.1);
+  }
+  .logo { height: 1.85rem; }
+  .lang-toggle {
+    position: absolute; top: 0.4rem; right: clamp(1.25rem, 4vw, 2.5rem);
+    padding: 0.25rem 0.75rem; font-size: 0.8rem; border-width: 1px;
+  }
+}
+@media (max-width: 340px) { .logo { height: 1.6rem; } }
