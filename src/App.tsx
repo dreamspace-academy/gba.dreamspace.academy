@@ -53,15 +53,18 @@ const ICONS = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
 }
 
-// The visitor's language: ?lang=ta in the link wins, then their last choice.
+// The visitor's language. Tamil is the default; ?lang=en in the link wins, then a
+// choice the visitor made with the toggle. (The key was renamed when Tamil became
+// the default, because the old one recorded English for every earlier visit.)
+const LANG_KEY = 'gba-lang-choice'
 function initialLang(): Lang {
-  if (typeof window === 'undefined') return 'en'
+  if (typeof window === 'undefined') return 'ta'
   const q = new URLSearchParams(window.location.search).get('lang')
   if (q === 'ta' || q === 'en') return q
   try {
-    return window.localStorage.getItem('gba-lang') === 'ta' ? 'ta' : 'en'
+    return window.localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ta'
   } catch {
-    return 'en'
+    return 'ta'
   }
 }
 
@@ -72,18 +75,26 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
+  }, [lang])
+
+  // Only a deliberate toggle is remembered.
+  const toggleLang = () => {
+    const next = lang === 'en' ? 'ta' : 'en'
+    setLang(next)
     try {
-      window.localStorage.setItem('gba-lang', lang)
+      window.localStorage.setItem(LANG_KEY, next)
     } catch {
       /* storage blocked: the toggle still works for this visit */
     }
-  }, [lang])
+  }
 
   return (
     <div className={`page lang-${lang}`}>
       <header className="topbar">
         <div className="topbar-inner">
-          <img src={dsaLogo} alt="DreamSpace Academy" className="logo" width={141} height={50} />
+          <a className="logo-link" href="https://dreamspace.academy" target="_blank" rel="noopener" title="DreamSpace Academy website">
+            <img src={dsaLogo} alt="DreamSpace Academy" className="logo" width={141} height={50} />
+          </a>
           <img src={bmcLogo} alt="Batticaloa Municipal Council" className="logo" width={202} height={50} />
           <img
             src={chamberLogo}
@@ -95,12 +106,16 @@ export default function App() {
           <button
           type="button"
           className="lang-toggle"
-          onClick={() => setLang(lang === 'en' ? 'ta' : 'en')}
+          onClick={toggleLang}
           aria-label={c.toggleLabel}
           lang={lang === 'en' ? 'ta' : 'en'}
         >
+          <svg className="lang-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+          </svg>
           {c.toggleTo}
-          </button>
+        </button>
         </div>
       </header>
 
