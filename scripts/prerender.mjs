@@ -11,14 +11,16 @@ if (!html.includes('<!--app-html-->')) throw new Error('dist/index.html has no <
 const page = html.replace('<!--app-html-->', render())
 writeFileSync(dist, page)
 
-// /opening is the launch-ceremony page: same app, served with a 200 at its own
-// path, and kept out of search results.
+// /opening was the launch-ceremony page (inaugurated 30 November 2026). It now
+// sends visitors to the landing page; the ceremony code is in git history.
 mkdirSync(resolve('dist/opening'), { recursive: true })
 writeFileSync(
   resolve('dist/opening/index.html'),
-  html
-    .replace('<!--app-html-->', '')
-    .replace('<meta name="robots" content="index, follow, max-image-preview:large" />', '<meta name="robots" content="noindex, nofollow" />'),
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Green Business Awards 2027</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://gba.dreamspace.academy/">
+<meta http-equiv="refresh" content="0; url=/"><script>location.replace('/')</script></head>
+<body><a href="/">Continue to the Green Business Awards 2027</a></body></html>
+`,
 )
 rmSync(resolve('dist-ssr'), { recursive: true, force: true })
 console.log('prerendered dist/index.html')
