@@ -54,7 +54,7 @@ body {
 
 /* Logo bar: the partner logos are full colour, so they sit on white. */
 .topbar {
-  background: var(--butter);
+  background: #faf4de;   /* a light wash of butter */
   border-bottom: 1px solid rgb(21 48 28 / 0.12);
 }
 
