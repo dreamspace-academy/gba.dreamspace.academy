@@ -12,8 +12,8 @@ const CRITERIA_URL =
 const CRITERIA_TA_URL =
   'https://docs.google.com/document/d/1feNNVAA4FHE4X-ZnHYYRTS-AwHMwW93JyUTgPQcNpxI/'
 
-// Applications close at the end of 31 December 2026, Sri Lanka time (UTC+5:30).
-const CLOSES_AT = new Date('2027-01-01T00:00:00+05:30').getTime()
+// Applications close at the end of 15 January 2027, Sri Lanka time (UTC+5:30).
+const CLOSES_AT = new Date('2027-01-16T00:00:00+05:30').getTime()
 
 function remaining(now: number) {
   const ms = Math.max(0, CLOSES_AT - now)
